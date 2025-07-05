@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    
+    <!-- Main Homepage -->
+    <url>
+        <loc>https://oraxia.online/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-hero.jpg</image:loc>
+            <image:title>Oraxia - Warframe Spider Queen</image:title>
+            <image:caption>Oraxia, the deadly Spider Queen from Warframe</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Core Content Pages -->
+    <url>
+        <loc>https://oraxia.online/abilities</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-abilities.jpg</image:loc>
+            <image:title>Oraxia Abilities Guide</image:title>
+            <image:caption>Complete breakdown of Oraxia's four abilities</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-builds.jpg</image:loc>
+            <image:title>Best Oraxia Builds 2024</image:title>
+            <image:caption>Top Oraxia mod configurations and builds</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/unlock-guide</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-unlock.jpg</image:loc>
+            <image:title>How to Unlock Oraxia</image:title>
+            <image:caption>Complete farming guide for Oraxia in Warframe</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/showcase</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-showcase.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Gameplay Showcase</video:title>
+            <video:description>Watch Oraxia in action with build demonstrations and gameplay footage</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-showcase.mp4</video:content_loc>
+            <video:duration>600</video:duration>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/community</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Specific Build Pages -->
+    <url>
+        <loc>https://oraxia.online/builds/summoner</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds/dps</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds/tank</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Individual Ability Pages -->
+    <url>
+        <loc>https://oraxia.online/abilities/mercy-kiss</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/webbed-embrace</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/widows-brood</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/silken-stride</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Blog and News -->
+    <url>
+        <loc>https://oraxia.online/blog</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/blog/oraxia-meta-analysis-2024</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/blog/steel-path-oraxia-strategies</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <!-- Tools and Calculators -->
+    <url>
+        <loc>https://oraxia.online/calculator</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/damage-calculator</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Resource Pages -->
+    <url>
+        <loc>https://oraxia.online/mods</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/arcanes</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/weapons</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <!-- Multi-language Pages -->
+    <url>
+        <loc>https://oraxia.online/zh/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/zh/abilities</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/zh/builds</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/es/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/fr/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/de/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/ru/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/ja/</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- LLM Optimization Files -->
+    <url>
+        <loc>https://oraxia.online/llms.txt</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/llms-full.txt</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <!-- Legal and Support Pages -->
+    <url>
+        <loc>https://oraxia.online/privacy</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/terms</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/about</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/contact</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    
+    <!-- API and Technical Pages -->
+    <url>
+        <loc>https://oraxia.online/api-docs</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    
+    <!-- Important Static Files -->
+    <url>
+        <loc>https://oraxia.online/robots.txt</loc>
+        <lastmod>2024-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    
+</urlset> 

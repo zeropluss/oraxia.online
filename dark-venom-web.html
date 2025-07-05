@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Venom Web - Oraxia Spider Queen Theme</title>
+    <link rel="stylesheet" href="/src/assets/styles/main.css">
+    <style>
+        .venom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .color-swatch {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-swatch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .color-swatch:hover::before {
+            left: 100%;
+        }
+        
+        .spider-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(111, 0, 255, 0.1) 0%, transparent 50%);
+            background-size: 100px 100px;
+        }
+        
+        .toxic-glow {
+            animation: toxicPulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes toxicPulse {
+            from { box-shadow: 0 0 10px rgba(57, 255, 20, 0.3); }
+            to { box-shadow: 0 0 25px rgba(57, 255, 20, 0.6), 0 0 50px rgba(57, 255, 20, 0.3); }
+        }
+        
+        .venom-text {
+            background: linear-gradient(135deg, var(--toxic-emerald), var(--venom-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="font-primary antialiased" style="background: var(--venom-black); color: var(--text-primary);">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="text-center mb-12 spider-pattern p-8 rounded-lg">
+            <div class="flex items-center justify-center mb-6">
+                <img src="/images/oraxia-logo.jpg" alt="Oraxia Spider Queen" class="w-20 h-20 rounded-lg object-cover shadow-lg border-2 border-purple-500/50 mr-4">
+                <div>
+                    <h1 class="text-6xl font-bold mb-2 venom-text">Dark Venom Web</h1>
+                    <p class="text-xl" style="color: var(--text-queen);">🕷️ Oraxia Spider Queen Theme 🕷️</p>
+                </div>
+            </div>
+            <p class="text-lg" style="color: var(--text-secondary);">毒液感 • 蛛丝金属感 • 隐匿感 • 女王感</p>
+        </header>
+
+        <!-- Color Palette -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-6 text-center" style="color: var(--text-primary);">🎨 Dark Venom Web 调色板</h2>
+            <div class="venom-grid">
+                <div class="card">
+                    <h3 style="color: var(--text-queen);">🖤 核心背景色</h3>
+                    <div class="color-swatch" style="background: var(--venom-black); color: var(--text-primary);">
+                        Venom Black<br><code>#0D0D0D</code>
+                    </div>
+                    <div class="color-swatch" style="background: var(--web-grey); color: var(--text-primary);">
+                        Web Grey<br><code>#1A1A1A</code>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--text-queen);">💚 毒性强调色</h3>
+                    <div class="color-swatch toxic-glow" style="background: var(--toxic-emerald); color: var(--venom-black);">
+                        Toxic Emerald<br><code>#39FF14</code>
+                    </div>
+                    <div class="color-swatch" style="background: var(--toxic-glow); color: var(--venom-black);">
+                        Toxic Glow<br><code>#66FF99</code>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--text-queen);">💜 女王紫系</h3>
+                    <div class="color-swatch" style="background: var(--venom-violet); color: var(--text-primary);">
+                        Venom Violet<br><code>#6F00FF</code>
+                    </div>
+                    <div class="color-swatch" style="background: var(--venom-red); color: var(--text-primary);">
+                        Venom Red<br><code>#A00000</code>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--text-queen);">🕸️ 蛛丝金属</h3>
+                    <div class="color-swatch" style="background: var(--silk-silver); color: var(--venom-black);">
+                        Silk Silver<br><code>#C0C0C0</code>
+                    </div>
+                    <div class="color-swatch" style="background: var(--spider-green); color: var(--text-primary);">
+                        Spider Green<br><code>#005C3C</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Showcase -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-6 text-center" style="color: var(--text-primary);">🕷️ 组件展示</h2>
+            
+            <!-- Buttons -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-queen);">按钮样式</h3>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button class="btn-venom">主要按钮</button>
+                    <button class="px-6 py-3 rounded-lg font-semibold transition-all duration-300" style="border: 2px solid var(--toxic-emerald); color: var(--text-accent); background: transparent;" onmouseover="this.style.background=`var(--toxic-emerald)`; this.style.color=`var(--venom-black)`;" onmouseout="this.style.background='transparent'; this.style.color=`var(--text-accent)`;">次要按钮</button>
+                    <button class="px-6 py-3 rounded-lg font-semibold transition-all duration-300" style="border: 2px solid var(--venom-red); color: var(--venom-red); background: transparent;" onmouseover="this.style.background=`var(--venom-red)`; this.style.color=`var(--text-primary)`;" onmouseout="this.style.background='transparent'; this.style.color=`var(--venom-red)`;">警告按钮</button>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="venom-grid mb-8">
+                <div class="card">
+                    <h3 style="color: var(--text-accent);">🕷️ 能力卡片</h3>
+                    <p style="color: var(--text-secondary);">
+                        这是一个展示 Dark Venom Web 主题的示例卡片。
+                        注意悬停时的毒液发光效果和顶部的渐变线条。
+                    </p>
+                    <a href="#" style="color: var(--text-accent);">了解更多 →</a>
+                </div>
+
+                <div class="build-card">
+                    <h3 style="color: var(--text-queen);">🛡️ 构建卡片</h3>
+                    <div style="color: var(--text-secondary); margin: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>强度</span>
+                            <span style="color: var(--text-accent);">300%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>范围</span>
+                            <span style="color: var(--text-accent);">200%</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary);">
+                        专业构建卡片，顶部带有毒液渐变条。
+                    </p>
+                </div>
+
+                <div class="card spider-pattern">
+                    <h3 style="color: var(--venom-violet);">🌟 特效卡片</h3>
+                    <p style="color: var(--text-secondary);">
+                        这个卡片展示了蜘蛛网背景图案效果，
+                        营造出神秘的蜘蛛巢穴氛围。
+                    </p>
+                    <div class="toxic-glow" style="margin-top: 1rem; padding: 0.5rem; border-radius: 0.25rem; background: rgba(57, 255, 20, 0.1); text-align: center; color: var(--text-accent);">
+                        毒液脉冲效果
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-6 text-center" style="color: var(--text-primary);">📝 排版系统</h2>
+            <div class="card">
+                <h1 class="text-4xl font-bold mb-4 venom-text">H1 标题 - 毒液渐变效果</h1>
+                <h2 class="text-3xl font-semibold mb-3" style="color: var(--text-primary);">H2 标题 - 主要文字色</h2>
+                <h3 class="text-2xl font-medium mb-3" style="color: var(--text-queen);">H3 标题 - 女王紫色</h3>
+                <h4 class="text-xl font-medium mb-3" style="color: var(--text-accent);">H4 标题 - 毒性绿色</h4>
+                
+                <p style="color: var(--text-primary); margin-bottom: 1rem;">
+                    <strong>主要段落文字</strong> - 使用 text-primary 确保最佳可读性。
+                    这是网站的主要内容文字颜色。
+                </p>
+                
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    <strong>次要段落文字</strong> - 使用 text-secondary 创建视觉层次。
+                    适用于描述性文字和补充信息。
+                </p>
+                
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    <strong>辅助文字</strong> - 使用 text-muted 显示不太重要的信息，
+                    如时间戳、版权信息等。
+                </p>
+                
+                <p style="color: var(--text-accent);">
+                    <strong>强调文字</strong> - 使用 toxic-emerald 突出显示重要信息和链接。
+                </p>
+            </div>
+        </section>
+
+        <!-- Navigation Example -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-6 text-center" style="color: var(--text-primary);">🧭 导航示例</h2>
+            <nav style="background: linear-gradient(90deg, var(--venom-black), var(--web-grey)); border: 1px solid var(--silk-silver); border-radius: 0.5rem; padding: 1rem;">
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.25rem; transition: all 0.3s ease;" onmouseover="this.style.color=`var(--text-accent)`; this.style.background=`rgba(57, 255, 20, 0.1)`; this.style.boxShadow=`0 0 15px rgba(57, 255, 20, 0.3)`;" onmouseout="this.style.color=`var(--text-secondary)`; this.style.background='transparent'; this.style.boxShadow='none';">首页</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.25rem; transition: all 0.3s ease;" onmouseover="this.style.color=`var(--text-accent)`; this.style.background=`rgba(57, 255, 20, 0.1)`; this.style.boxShadow=`0 0 15px rgba(57, 255, 20, 0.3)`;" onmouseout="this.style.color=`var(--text-secondary)`; this.style.background='transparent'; this.style.boxShadow='none';">能力</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.25rem; transition: all 0.3s ease;" onmouseover="this.style.color=`var(--text-accent)`; this.style.background=`rgba(57, 255, 20, 0.1)`; this.style.boxShadow=`0 0 15px rgba(57, 255, 20, 0.3)`;" onmouseout="this.style.color=`var(--text-secondary)`; this.style.background='transparent'; this.style.boxShadow='none';">构建</a>
+                    <a href="#" style="color: var(--text-secondary); text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.25rem; transition: all 0.3s ease;" onmouseover="this.style.color=`var(--text-accent)`; this.style.background=`rgba(57, 255, 20, 0.1)`; this.style.boxShadow=`0 0 15px rgba(57, 255, 20, 0.3)`;" onmouseout="this.style.color=`var(--text-secondary)`; this.style.background='transparent'; this.style.boxShadow='none';">社区</a>
+                </div>
+            </nav>
+        </section>
+
+        <!-- Design Philosophy -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-6 text-center" style="color: var(--text-primary);">🎯 设计理念</h2>
+            <div class="venom-grid">
+                <div class="card">
+                    <h3 style="color: var(--text-accent);">💀 毒液感</h3>
+                    <p style="color: var(--text-secondary);">
+                        使用 Toxic Emerald (#39FF14) 作为主要强调色，
+                        营造出致命毒液的视觉效果，完美契合 Oraxia 的毒素主题。
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--text-queen);">🕸️ 蛛丝金属感</h3>
+                    <p style="color: var(--text-secondary);">
+                        Silk Silver (#C0C0C0) 用于边框和线条，
+                        模拟蜘蛛丝的金属光泽，增强科技感。
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--venom-violet);">🌙 隐匿感</h3>
+                    <p style="color: var(--text-secondary);">
+                        深邃的 Venom Black (#0D0D0D) 背景，
+                        营造出夜行猎手的神秘隐匿氛围。
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--text-accent);">👑 女王感</h3>
+                    <p style="color: var(--text-secondary);">
+                        Venom Violet (#6F00FF) 展现蜘蛛女王的尊贵气质，
+                        与毒性绿形成完美的视觉对比。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8" style="border-top: 1px solid var(--silk-silver); margin-top: 4rem;">
+            <p style="color: var(--text-muted);">
+                🕷️ Dark Venom Web Theme - Designed for Oraxia Spider Queen 🕷️
+            </p>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                完美融合毒素、隐匿、丝网、女王四大核心意象
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 添加一些动态效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有卡片添加随机的微妙发光效果
+            const cards = document.querySelectorAll('.card, .build-card');
+            cards.forEach(card => {
+                setInterval(() => {
+                    if (Math.random() < 0.1) { // 10% 概率
+                        card.style.boxShadow = '0 0 20px rgba(57, 255, 20, 0.2)';
+                        setTimeout(() => {
+                            card.style.boxShadow = '';
+                        }, 1000);
+                    }
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html> 

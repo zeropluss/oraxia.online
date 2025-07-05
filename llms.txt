@@ -1,0 +1,35 @@
+# Oraxia - Warframe Spider Queen Hub
+
+> Oraxia.online is the ultimate resource hub for mastering Oraxia, Warframe's deadly Spider Queen. We provide comprehensive guides, builds, unlock methods, and community content for this versatile arachnid Warframe.
+
+Oraxia represents the 61st Warframe in Digital Extremes' sci-fi looter shooter, bringing unique spider-themed abilities focused on stealth, toxin damage, and summoning mechanics. Our platform serves intermediate to hardcore Warframe players seeking to optimize their Oraxia gameplay through detailed ability breakdowns, mod configurations, and strategic insights.
+
+The site emphasizes practical, tested content including build calculators, damage optimization guides, and community-driven strategies. All content is SEO-optimized and regularly updated to reflect the latest game changes and meta developments.
+
+## Core Content
+- [Abilities Guide](https://oraxia.online/abilities): Complete breakdown of Mercy's Kiss, Webbed Embrace, Widow's Brood, and Silken Stride with detailed mechanics, synergies, and optimization strategies
+- [Build Configurations](https://oraxia.online/builds): Comprehensive mod setups for Summoner, DPS, and Tank builds with stat calculations and Arcane recommendations
+- [Unlock Guide](https://oraxia.online/unlock-guide): Step-by-step farming guide for Duviri Isleweaver Spiral, Tyana Pass rotations, and alternative acquisition methods
+- [Video Showcase](https://oraxia.online/showcase): Curated gameplay demonstrations, build tests, and community highlights featuring Oraxia in various mission types
+
+## Community Resources
+- [Community Hub](https://oraxia.online/community): Reddit discussions, Discord highlights, player spotlights, and build sharing platform
+- [Blog & Updates](https://oraxia.online/blog): Latest Oraxia news, patch analysis, meta shifts, and developer insights
+- [Build Calculator](https://oraxia.online/calculator): Interactive tool for mod configuration, damage calculations, and build optimization
+
+## Game Context
+- [Warframe Basics](https://oraxia.online/warframe-guide): Essential Warframe mechanics for new players discovering Oraxia
+- [Steel Path Strategies](https://oraxia.online/steel-path): Advanced Oraxia tactics for high-level content and endgame missions
+- [Faction Synergies](https://oraxia.online/factions): How Oraxia performs against different enemy factions and damage types
+
+## Technical Resources
+- [Mod Database](https://oraxia.online/mods): Complete list of recommended mods with acquisition methods and synergy explanations
+- [Arcane Guide](https://oraxia.online/arcanes): Detailed Arcane recommendations and combinations for different Oraxia builds
+- [Weapon Synergies](https://oraxia.online/weapons): Best weapon pairings and loadout recommendations for Oraxia gameplay
+
+## Optional
+- [Privacy Policy](https://oraxia.online/privacy): Data handling and user privacy information
+- [Terms of Service](https://oraxia.online/terms): Website usage terms and community guidelines
+- [About Us](https://oraxia.online/about): Team information and website mission statement
+- [Contact](https://oraxia.online/contact): Support channels and feedback submission methods
+- [API Documentation](https://oraxia.online/api-docs): Developer resources for accessing build data and calculations 

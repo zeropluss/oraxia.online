@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    
+    <!-- Main Showcase Videos -->
+    <url>
+        <loc>https://oraxia.online/showcase</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-complete-showcase.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Complete Gameplay Showcase - All Abilities & Builds</video:title>
+            <video:description>Comprehensive showcase of Oraxia's abilities, builds, and gameplay mechanics in various Warframe mission types. Features Steel Path content, build demonstrations, and advanced tactics.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-complete-showcase.mp4</video:content_loc>
+            <video:duration>900</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>oraxia</video:tag>
+            <video:tag>warframe</video:tag>
+            <video:tag>spider queen</video:tag>
+            <video:tag>builds</video:tag>
+            <video:tag>gameplay</video:tag>
+        </video:video>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-steel-path-showcase.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Steel Path Gameplay - Advanced Tactics & Builds</video:title>
+            <video:description>Advanced Oraxia gameplay in Steel Path missions, showcasing high-level build optimization, enemy faction strategies, and endgame content mastery.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-steel-path-showcase.mp4</video:content_loc>
+            <video:duration>720</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>oraxia</video:tag>
+            <video:tag>steel path</video:tag>
+            <video:tag>endgame</video:tag>
+            <video:tag>advanced tactics</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Abilities Video Guides -->
+    <url>
+        <loc>https://oraxia.online/abilities</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-abilities-guide.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Abilities Complete Guide - All 4 Abilities Explained</video:title>
+            <video:description>Complete breakdown of all Oraxia abilities: Mercy's Kiss, Webbed Embrace, Widow's Brood, and Silken Stride. Includes mechanics, synergies, and optimization tips.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-abilities-guide.mp4</video:content_loc>
+            <video:duration>480</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>oraxia abilities</video:tag>
+            <video:tag>mercy kiss</video:tag>
+            <video:tag>webbed embrace</video:tag>
+            <video:tag>widows brood</video:tag>
+            <video:tag>silken stride</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Individual Ability Videos -->
+    <url>
+        <loc>https://oraxia.online/abilities/mercy-kiss</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/mercy-kiss-guide.jpg</video:thumbnail_loc>
+            <video:title>Mercy's Kiss Ability Guide - Oraxia's Execution Attack</video:title>
+            <video:description>Detailed guide to Oraxia's Mercy's Kiss ability, covering execution mechanics, range optimization, energy efficiency, and tactical applications in different mission types.</video:description>
+            <video:content_loc>https://oraxia.online/videos/mercy-kiss-guide.mp4</video:content_loc>
+            <video:duration>180</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>mercy kiss</video:tag>
+            <video:tag>oraxia ability</video:tag>
+            <video:tag>execution</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/webbed-embrace</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/webbed-embrace-guide.jpg</video:thumbnail_loc>
+            <video:title>Webbed Embrace Ability Guide - Crowd Control & Damage Amplification</video:title>
+            <video:description>Complete guide to Webbed Embrace, Oraxia's crowd control ability. Learn optimal placement, damage amplification mechanics, and strategic uses in various mission types.</video:description>
+            <video:content_loc>https://oraxia.online/videos/webbed-embrace-guide.mp4</video:content_loc>
+            <video:duration>210</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>webbed embrace</video:tag>
+            <video:tag>crowd control</video:tag>
+            <video:tag>damage amplification</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/widows-brood</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/widows-brood-guide.jpg</video:thumbnail_loc>
+            <video:title>Widow's Brood Ability Guide - Summoning Scuttler Minions</video:title>
+            <video:description>Master Oraxia's Widow's Brood ability and learn to effectively use Scuttler minions. Covers summoning mechanics, minion scaling, and tactical applications.</video:description>
+            <video:content_loc>https://oraxia.online/videos/widows-brood-guide.mp4</video:content_loc>
+            <video:duration>240</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>widows brood</video:tag>
+            <video:tag>scuttler minions</video:tag>
+            <video:tag>summoning</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/silken-stride</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/silken-stride-guide.jpg</video:thumbnail_loc>
+            <video:title>Silken Stride Ultimate Guide - Enhanced Combat State</video:title>
+            <video:description>Complete guide to Oraxia's ultimate ability, Silken Stride. Learn about enhanced combat state, toxin explosions, stealth synergies, and optimal usage timing.</video:description>
+            <video:content_loc>https://oraxia.online/videos/silken-stride-guide.mp4</video:content_loc>
+            <video:duration>270</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>silken stride</video:tag>
+            <video:tag>ultimate ability</video:tag>
+            <video:tag>toxin explosions</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Build Guide Videos -->
+    <url>
+        <loc>https://oraxia.online/builds</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-builds-guide.jpg</video:thumbnail_loc>
+            <video:title>Best Oraxia Builds 2024 - Complete Build Guide</video:title>
+            <video:description>Comprehensive guide to the best Oraxia builds for 2024, including Summoner, DPS, and Tank configurations. Features mod recommendations, Arcane choices, and gameplay demonstrations.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-builds-guide.mp4</video:content_loc>
+            <video:duration>600</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>oraxia builds</video:tag>
+            <video:tag>best builds 2024</video:tag>
+            <video:tag>mod guide</video:tag>
+            <video:tag>arcanes</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds/summoner</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/summoner-build-guide.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Summoner Build Guide - Master the Scuttler Army</video:title>
+            <video:description>Complete guide to the Oraxia Summoner build, focusing on maximizing Scuttler effectiveness, duration optimization, and endgame viability in Steel Path content.</video:description>
+            <video:content_loc>https://oraxia.online/videos/summoner-build-guide.mp4</video:content_loc>
+            <video:duration>360</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>summoner build</video:tag>
+            <video:tag>scuttler optimization</video:tag>
+            <video:tag>duration build</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds/dps</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/dps-build-guide.jpg</video:thumbnail_loc>
+            <video:title>Oraxia DPS Build Guide - Maximum Damage Output</video:title>
+            <video:description>High-damage Oraxia build guide focusing on Silken Stride explosions, strength stacking, and Steel Path optimization for maximum damage output.</video:description>
+            <video:content_loc>https://oraxia.online/videos/dps-build-guide.mp4</video:content_loc>
+            <video:duration>300</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>dps build</video:tag>
+            <video:tag>damage optimization</video:tag>
+            <video:tag>strength build</video:tag>
+        </video:video>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/builds/tank</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/tank-build-guide.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Tank Build Guide - Ultimate Survivability</video:title>
+            <video:description>Survivability-focused Oraxia build guide for challenging content, featuring health optimization, armor scaling, and defensive strategies for solo Steel Path missions.</video:description>
+            <video:content_loc>https://oraxia.online/videos/tank-build-guide.mp4</video:content_loc>
+            <video:duration>330</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>tank build</video:tag>
+            <video:tag>survivability</video:tag>
+            <video:tag>defensive build</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Unlock Guide Videos -->
+    <url>
+        <loc>https://oraxia.online/unlock-guide</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-unlock-guide.jpg</video:thumbnail_loc>
+            <video:title>How to Unlock Oraxia - Complete Farming Guide</video:title>
+            <video:description>Step-by-step guide to unlocking Oraxia in Warframe, covering Duviri Isleweaver Spiral farming, Tyana Pass rotations, and alternative acquisition methods.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-unlock-guide.mp4</video:content_loc>
+            <video:duration>450</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>unlock oraxia</video:tag>
+            <video:tag>farming guide</video:tag>
+            <video:tag>duviri</video:tag>
+            <video:tag>tyana pass</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Community Content Videos -->
+    <url>
+        <loc>https://oraxia.online/community</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/community-builds-showcase.jpg</video:thumbnail_loc>
+            <video:title>Community Oraxia Builds Showcase - Player Submissions</video:title>
+            <video:description>Showcase of creative and effective Oraxia builds submitted by the community, featuring unique mod combinations, creative strategies, and player testimonials.</video:description>
+            <video:content_loc>https://oraxia.online/videos/community-builds-showcase.mp4</video:content_loc>
+            <video:duration>540</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>community builds</video:tag>
+            <video:tag>player submissions</video:tag>
+            <video:tag>creative builds</video:tag>
+        </video:video>
+    </url>
+    
+    <!-- Tutorial and Tips Videos -->
+    <url>
+        <loc>https://oraxia.online/blog</loc>
+        <video:video>
+            <video:thumbnail_loc>https://oraxia.online/images/video-thumbnails/oraxia-tips-tricks.jpg</video:thumbnail_loc>
+            <video:title>Oraxia Tips & Tricks - Advanced Techniques</video:title>
+            <video:description>Advanced tips and tricks for mastering Oraxia, including stealth mechanics, ability combos, positioning strategies, and lesser-known synergies.</video:description>
+            <video:content_loc>https://oraxia.online/videos/oraxia-tips-tricks.mp4</video:content_loc>
+            <video:duration>420</video:duration>
+            <video:publication_date>2024-12-19</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:tag>tips and tricks</video:tag>
+            <video:tag>advanced techniques</video:tag>
+            <video:tag>stealth mechanics</video:tag>
+        </video:video>
+    </url>
+    
+</urlset> 

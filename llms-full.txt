@@ -1,0 +1,253 @@
+# Oraxia - Warframe Spider Queen Hub (Full Context)
+
+> Oraxia.online is the definitive resource hub for mastering Oraxia, Warframe's deadly Spider Queen. We provide comprehensive guides, builds, unlock methods, and community content for this versatile arachnid Warframe introduced in the Isleweaver update.
+
+## Detailed Site Overview
+
+Oraxia represents the 61st Warframe in Digital Extremes' free-to-play sci-fi looter shooter, bringing revolutionary spider-themed abilities that focus on stealth mechanics, toxin damage, and summoning loyal Scuttler minions. Our platform serves intermediate to hardcore Warframe players seeking to optimize their Oraxia gameplay through meticulously tested builds, detailed ability breakdowns, and strategic insights.
+
+The website emphasizes practical, community-tested content including interactive build calculators, real-time damage optimization guides, and data-driven strategies. All content is SEO-optimized for both traditional search engines and AI systems, regularly updated to reflect the latest game patches, meta developments, and community discoveries.
+
+Our content creation follows strict quality guidelines: every build is tested in Steel Path content, all ability mechanics are verified through extensive gameplay testing, and community feedback is continuously integrated to ensure accuracy and relevance.
+
+## Core Abilities Breakdown
+
+### Passive: Stealth on Wall Latch
+Oraxia gains 8 seconds of stealth after wall-latching for 1 second. This passive ability makes her incredibly versatile for stealth gameplay and strategic repositioning. The stealth duration can be refreshed by latching again, allowing skilled players to maintain near-permanent invisibility in appropriate tilesets.
+
+**Strategic Applications:**
+- Break enemy line of sight during overwhelming combat situations
+- Setup stealth finisher attacks with enhanced damage multipliers
+- Reposition for tactical advantage in Steel Path missions
+- Escape mechanism when health is critically low
+
+### Ability 1: Mercy's Kiss (25 Energy)
+Oraxia leaps at a targeted enemy, dealing significant toxin damage. Enemies below 50% health are instantly executed regardless of remaining health or armor values. Successful kills generate health and energy orbs for sustained combat.
+
+**Mechanics:**
+- Damage scales with Ability Strength
+- Range scales with Ability Range (base 20m)
+- Execution threshold is fixed at 50% enemy health
+- Orb generation occurs on every successful kill
+- Animation provides brief invulnerability frames
+
+**Optimal Mod Configuration:**
+- Intensify for damage scaling
+- Stretch for increased targeting range
+- Equilibrium for orb synergy and energy management
+- Streamline for energy efficiency in rapid succession
+
+### Ability 2: Webbed Embrace (50 Energy)
+Oraxia fires toxic webs that ensnare enemies, immobilizing them while amplifying all incoming damage. Up to 3 webs can be active simultaneously, making this ability essential for crowd control and damage amplification setups.
+
+**Advanced Mechanics:**
+- Damage amplification scales with Ability Strength
+- Web duration scales with Ability Duration (base 15 seconds)
+- Web radius scales with Ability Range (base 15m)
+- Webs persist through host migration and can affect newly spawned enemies
+- Amplification affects all damage sources: weapons, abilities, and environmental hazards
+
+**Strategic Deployment:**
+- Place at chokepoints for maximum enemy exposure
+- Combine with AoE weapons for devastating area damage
+- Use defensively around objectives in Defense and Interception missions
+- Coordinate with teammates for synchronized damage bursts
+
+### Ability 3: Widow's Brood (75 Energy)
+Oraxia launches venom bolts that mark enemies. Killing marked enemies summons Scuttlers - loyal spider minions that fight alongside the player. These minions scale with enemy level rather than Ability Strength, making them viable in all content levels.
+
+**Scuttler Mechanics:**
+- Maximum of 10 Scuttlers can be active simultaneously
+- Minion health and damage scale with enemy level, not Ability Strength
+- Duration scales with Ability Duration
+- Scuttlers inherit some of Oraxia's damage bonuses
+- Minions provide distraction and consistent damage output
+
+**Optimization Strategy:**
+- Focus on Duration over Strength for this ability
+- Primed Continuity and Narrow Minded for maximum uptime
+- Theorem Infection Arcane for toxin damage synergy
+- Residual Viremia for enhanced damage over time effects
+
+### Ability 4: Silken Stride (100 Energy)
+Oraxia enters an enhanced state, gaining toxin damage bonus, complete status immunity, and enhanced armor. Kills during this state trigger area toxin explosions, and wall-latching grants extended stealth duration.
+
+**Enhanced State Benefits:**
+- Toxin damage bonus scales with Ability Strength
+- Complete immunity to all status effects (including knockdown)
+- Significant armor increase for survivability
+- Explosion radius scales with Ability Range
+- Enhanced stealth duration when wall-latching during the effect
+
+**Build Integration:**
+- Essential for Steel Path survivability
+- Synergizes with high-damage weapons for explosion triggers
+- Provides immunity during dangerous mission phases
+- Can be used proactively before engaging tough enemy groups
+
+## Comprehensive Build Strategies
+
+### Summoner Queen Build (Endgame Viable)
+**Philosophy:** Maximize Scuttler effectiveness and uptime for passive damage and crowd control.
+
+**Core Statistics:**
+- Duration: 280% (Primed Continuity, Narrow Minded, Archon Continuity)
+- Efficiency: 175% (Streamline, Fleeting Expertise balance)
+- Strength: 145% (Intensify, Power Drift)
+- Range: 100% (base, no negative modifiers)
+
+**Essential Mods:**
+- Primed Continuity (Rank 10): Maximum duration scaling
+- Narrow Minded (Rank 10): Duration boost with acceptable range penalty
+- Primed Flow (Rank 10): Energy pool for sustained casting
+- Streamline (Rank 5): Energy efficiency optimization
+- Intensify (Rank 5): Moderate strength boost
+- Stretch (Rank 5): Maintains base range despite Narrow Minded
+
+**Arcane Recommendations:**
+- Theorem Infection: Toxin damage enhancement for Scuttlers
+- Residual Viremia: Extended damage over time effects
+
+**Mission Applications:**
+- Endless missions (Survival, Defense, Disruption)
+- Steel Path content where sustained damage is crucial
+- Solo play where consistent damage output is needed
+- Crowd control scenarios with multiple enemy spawns
+
+### Toxin Burst DPS Build (Steel Path Optimized)
+**Philosophy:** Maximize Silken Stride explosion damage for high-level content elimination.
+
+**Core Statistics:**
+- Strength: 300% (Blind Rage, Transient Fortitude, Intensify, Umbral Intensify)
+- Range: 200% (Stretch, Augur Reach)
+- Duration: 160% (Primed Continuity, moderate duration focus)
+- Efficiency: 130% (Streamline compensation for Blind Rage)
+
+**Essential Mods:**
+- Blind Rage (Rank 10): Maximum strength with efficiency penalty
+- Transient Fortitude (Rank 10): Strength boost with duration penalty
+- Intensify (Rank 5): Additional strength scaling
+- Stretch (Rank 5): Explosion radius enhancement
+- Primed Continuity (Rank 10): Duration maintenance despite penalties
+- Streamline (Rank 5): Efficiency compensation
+
+**Arcane Recommendations:**
+- Arcane Arachne: Critical chance boost for weapon synergy
+- Arcane Avenger: Critical chance on taking damage
+
+**Weapon Synergies:**
+- High-damage single-shot weapons (Rubico Prime, Vectis Prime)
+- AoE weapons for explosion chain reactions (Bramma, Zarr)
+- Melee weapons with high critical multipliers
+
+### Immortal Tank Build (Survivability Focus)
+**Philosophy:** Maximum survivability and immunity uptime for challenging content.
+
+**Core Statistics:**
+- Health: 2,400 (Health mods, Arcane synergy)
+- Armor: 1,800 (Armor mods, Silken Stride bonus)
+- Duration: 220% (Extended immunity phases)
+- Strength: 180% (Moderate damage with survivability focus)
+
+**Essential Mods:**
+- Adaptation (Rank 5): Damage resistance stacking
+- Health Conversion (Rank 3): Armor scaling from health orbs
+- Primed Continuity (Rank 10): Extended ability duration
+- Intensify (Rank 5): Balanced strength scaling
+- Primed Flow (Rank 10): Energy pool for sustained casting
+- Quick Thinking (Rank 10): Energy-to-health conversion safety net
+
+**Arcane Recommendations:**
+- Arcane Blessing: Health restoration on energy orb pickup
+- Arcane Guardian: Armor boost on health damage
+
+**Tactical Applications:**
+- Solo Steel Path missions
+- Archon Hunts and high-level Eidolon content
+- Nightmare mode missions with enhanced enemy damage
+- Learning new content where survivability is paramount
+
+## Advanced Tactical Applications
+
+### Steel Path Optimization
+Steel Path enemies have significantly increased health, armor, and damage, requiring specialized approaches:
+
+**Enemy Adaptation Strategies:**
+- Toxin damage bypasses most armor types effectively
+- Scuttlers scale with enemy level, maintaining relevance
+- Web amplification becomes crucial for damage threshold breaking
+- Stealth mechanics provide essential damage avoidance
+
+**Mission-Specific Tactics:**
+- **Survival:** Focus on life support area control with webs
+- **Defense:** Layer webs around objectives for crowd control
+- **Excavation:** Use Scuttlers for excavator protection
+- **Disruption:** Stealth mechanics for safe demolyst elimination
+
+### Faction-Specific Strategies
+
+#### Grineer Encounters
+- Toxin damage bypasses Grineer armor effectively
+- Ferrite armor weakness to toxin provides damage advantage
+- Heavy Gunners and Bombards require web immobilization
+- Napalms and Scorches benefit from stealth assassination
+
+#### Corpus Tactics
+- Shield gating requires sustained damage from Scuttlers
+- Robotics are immune to toxin but vulnerable to physical damage
+- Nullifier bubbles require careful positioning and web placement
+- Tech enemies benefit from stealth approach and elimination
+
+#### Infested Approaches
+- Swarm enemies ideal for web crowd control
+- Toxin resistance requires weapon damage focus
+- Ancient auras require priority elimination via stealth
+- Charger rushes countered by strategic web placement
+
+## Community Integration and Resources
+
+### Build Sharing Platform
+Our community-driven build database features:
+- User-submitted configurations with voting systems
+- Performance testing results in various mission types
+- Mod acquisition guides and farming locations
+- Real-time meta analysis and trend tracking
+
+### Content Creator Collaboration
+We maintain partnerships with prominent Warframe content creators:
+- Build verification through gameplay testing
+- Video guide integration and embedding
+- Community challenge coordination
+- Meta shift analysis and discussion
+
+### Educational Resources
+Comprehensive learning materials include:
+- New player onboarding guides for Oraxia acquisition
+- Advanced technique tutorials for experienced players
+- Mission-specific strategy breakdowns
+- Weapon synergy analysis and recommendations
+
+## Technical Implementation Details
+
+### Damage Calculation Methodology
+Our build calculator employs precise damage formulas:
+- Base damage scaling with ability strength modifiers
+- Armor penetration calculations for different enemy types
+- Critical hit probability and damage multiplication
+- Status effect application and duration modeling
+
+### Performance Metrics
+All builds undergo standardized testing:
+- Steel Path survival duration benchmarks
+- Damage per second calculations in controlled environments
+- Energy efficiency measurements across mission types
+- Survivability assessments under various threat levels
+
+### Data Accuracy Verification
+Content validation process includes:
+- Multiple tester verification for all builds
+- Regular updates following game patches
+- Community feedback integration and response
+- Cross-reference with official game data when available
+
+This comprehensive resource ensures players have access to the most accurate, tested, and effective Oraxia strategies available in the Warframe community. 

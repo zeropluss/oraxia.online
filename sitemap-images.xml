@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    
+    <!-- Homepage Images -->
+    <url>
+        <loc>https://oraxia.online/</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-hero-banner.jpg</image:loc>
+            <image:title>Oraxia - Warframe Spider Queen Hero Banner</image:title>
+            <image:caption>Oraxia, the deadly Spider Queen from Warframe, showcasing her arachnid abilities</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-abilities-preview.jpg</image:loc>
+            <image:title>Oraxia Abilities Preview</image:title>
+            <image:caption>Preview of Oraxia's four unique abilities: Mercy's Kiss, Webbed Embrace, Widow's Brood, and Silken Stride</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/oraxia-builds-showcase.jpg</image:loc>
+            <image:title>Best Oraxia Builds Showcase</image:title>
+            <image:caption>Top Oraxia mod configurations and builds for different playstyles</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Abilities Page Images -->
+    <url>
+        <loc>https://oraxia.online/abilities</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/mercy-kiss-ability.jpg</image:loc>
+            <image:title>Mercy's Kiss - Oraxia Ability 1</image:title>
+            <image:caption>Oraxia's first ability: Mercy's Kiss - leap attack with execution threshold</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/webbed-embrace-ability.jpg</image:loc>
+            <image:title>Webbed Embrace - Oraxia Ability 2</image:title>
+            <image:caption>Oraxia's second ability: Webbed Embrace - toxic web crowd control</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/widows-brood-ability.jpg</image:loc>
+            <image:title>Widow's Brood - Oraxia Ability 3</image:title>
+            <image:caption>Oraxia's third ability: Widow's Brood - summoning loyal Scuttler minions</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/silken-stride-ability.jpg</image:loc>
+            <image:title>Silken Stride - Oraxia Ability 4</image:title>
+            <image:caption>Oraxia's ultimate ability: Silken Stride - enhanced combat state with toxin explosions</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Builds Page Images -->
+    <url>
+        <loc>https://oraxia.online/builds</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/builds/summoner-build-mods.jpg</image:loc>
+            <image:title>Oraxia Summoner Build Mod Configuration</image:title>
+            <image:caption>Complete mod setup for Oraxia Summoner build focusing on Scuttler effectiveness</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/builds/dps-build-mods.jpg</image:loc>
+            <image:title>Oraxia DPS Build Mod Configuration</image:title>
+            <image:caption>High-damage Oraxia build for Steel Path content and burst damage</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/builds/tank-build-mods.jpg</image:loc>
+            <image:title>Oraxia Tank Build Mod Configuration</image:title>
+            <image:caption>Survivability-focused Oraxia build for challenging content</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Unlock Guide Images -->
+    <url>
+        <loc>https://oraxia.online/unlock-guide</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/unlock/duviri-isleweaver-spiral.jpg</image:loc>
+            <image:title>Duviri Isleweaver Spiral Location</image:title>
+            <image:caption>Location of Duviri Isleweaver Spiral for Oraxia farming</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/unlock/tyana-pass-rotation.jpg</image:loc>
+            <image:title>Tyana Pass Rotation Schedule</image:title>
+            <image:caption>Rotation schedule for Tyana Pass Oraxia components</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/unlock/oraxia-blueprint-rewards.jpg</image:loc>
+            <image:title>Oraxia Blueprint and Component Rewards</image:title>
+            <image:caption>Complete list of Oraxia blueprints and components with drop rates</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Community Page Images -->
+    <url>
+        <loc>https://oraxia.online/community</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/community/player-builds-showcase.jpg</image:loc>
+            <image:title>Community Player Builds Showcase</image:title>
+            <image:caption>Featured player-submitted Oraxia builds and configurations</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/community/oraxia-fashion-frame.jpg</image:loc>
+            <image:title>Oraxia Fashion Frame Gallery</image:title>
+            <image:caption>Community-submitted Oraxia fashion frame designs and color schemes</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Individual Ability Images -->
+    <url>
+        <loc>https://oraxia.online/abilities/mercy-kiss</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/mercy-kiss-execution.gif</image:loc>
+            <image:title>Mercy's Kiss Execution Animation</image:title>
+            <image:caption>Animated demonstration of Mercy's Kiss execution mechanic</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/mercy-kiss-range-diagram.jpg</image:loc>
+            <image:title>Mercy's Kiss Range and Targeting</image:title>
+            <image:caption>Visual diagram showing Mercy's Kiss range and targeting mechanics</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/webbed-embrace</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/webbed-embrace-placement.jpg</image:loc>
+            <image:title>Webbed Embrace Strategic Placement</image:title>
+            <image:caption>Optimal placement strategies for Webbed Embrace in different mission types</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/web-damage-amplification.jpg</image:loc>
+            <image:title>Web Damage Amplification Effect</image:title>
+            <image:caption>Visual representation of damage amplification from Webbed Embrace</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/widows-brood</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/scuttler-minions.jpg</image:loc>
+            <image:title>Oraxia Scuttler Minions</image:title>
+            <image:caption>Oraxia's loyal Scuttler minions summoned by Widow's Brood</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/scuttler-scaling-chart.jpg</image:loc>
+            <image:title>Scuttler Level Scaling Chart</image:title>
+            <image:caption>Chart showing how Scuttler minions scale with enemy levels</image:caption>
+        </image:image>
+    </url>
+    
+    <url>
+        <loc>https://oraxia.online/abilities/silken-stride</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/silken-stride-enhanced-state.jpg</image:loc>
+            <image:title>Silken Stride Enhanced Combat State</image:title>
+            <image:caption>Oraxia in enhanced combat state during Silken Stride activation</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/abilities/toxin-explosion-effects.jpg</image:loc>
+            <image:title>Silken Stride Toxin Explosion Effects</image:title>
+            <image:caption>Area toxin explosions triggered by kills during Silken Stride</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Mod and Equipment Images -->
+    <url>
+        <loc>https://oraxia.online/mods</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/mods/essential-oraxia-mods.jpg</image:loc>
+            <image:title>Essential Oraxia Mods Collection</image:title>
+            <image:caption>Complete collection of essential mods for Oraxia optimization</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/mods/arcane-recommendations.jpg</image:loc>
+            <image:title>Oraxia Arcane Recommendations</image:title>
+            <image:caption>Recommended Arcanes for different Oraxia build configurations</image:caption>
+        </image:image>
+    </url>
+    
+    <!-- Weapon Synergy Images -->
+    <url>
+        <loc>https://oraxia.online/weapons</loc>
+        <image:image>
+            <image:loc>https://oraxia.online/images/weapons/primary-weapon-synergies.jpg</image:loc>
+            <image:title>Best Primary Weapons for Oraxia</image:title>
+            <image:caption>Top primary weapon recommendations that synergize with Oraxia's abilities</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://oraxia.online/images/weapons/melee-weapon-synergies.jpg</image:loc>
+            <image:title>Best Melee Weapons for Oraxia</image:title>
+            <image:caption>Optimal melee weapon choices for Oraxia stealth and combat builds</image:caption>
+        </image:image>
+    </url>
+    
+</urlset> 
