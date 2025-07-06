@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia 新布局演示 - 简化设计</title>
+    <link rel="stylesheet" href="/src/assets/styles/main.css">
+    <style>
+        .comparison-section {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .before, .after {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 2px solid var(--border-primary);
+        }
+        
+        .before {
+            background: #1a1a1a;
+            border-color: #39ff14;
+        }
+        
+        .after {
+            background: var(--bg-secondary);
+            border-color: var(--accent-primary);
+        }
+        
+        .improvement-list {
+            background: var(--bg-accent);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--accent-primary);
+        }
+        
+        .improvement-list h4 {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .improvement-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .improvement-list li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-primary);
+        }
+        
+        .improvement-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .improvement-list li::before {
+            content: "✅ ";
+            color: var(--accent-primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="nav-header">
+        <nav class="container">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-2">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia Logo" class="w-10 h-10 logo">
+                    <span class="text-xl font-bold text-emerald-400">Oraxia.online</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="nav-link">返回主页</a>
+                    <a href="/color-test.html" class="nav-link">颜色测试</a>
+                    <a href="/dark-venom-web.html" class="nav-link">旧版主题</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="py-20" style="background: var(--bg-primary);">
+            <div class="container text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                    🎨 Oraxia 新布局设计
+                </h1>
+                <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                    我们重新设计了 Oraxia.online 的布局，解决了原有的设计问题，
+                    创造了更加现代、简洁、易用的用户体验。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/index.html" class="btn-primary">查看新主页</a>
+                    <a href="#improvements" class="btn-secondary">了解改进</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Analysis -->
+        <section class="py-20" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    🚨 原有布局的问题
+                </h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4 text-red-400">样式冲突</h3>
+                        <p class="text-slate-300 mb-4">
+                            同时使用 Tailwind CSS 和自定义 CSS 变量，造成样式冲突和不一致性。
+                        </p>
+                        <ul class="text-sm text-slate-400 space-y-2">
+                            <li>• 颜色系统混乱</li>
+                            <li>• 类名不统一</li>
+                            <li>• 维护困难</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4 text-red-400">视觉过载</h3>
+                        <p class="text-slate-300 mb-4">
+                            过多的渐变、发光效果和动画，导致用户注意力分散，影响可读性。
+                        </p>
+                        <ul class="text-sm text-slate-400 space-y-2">
+                            <li>• 过度使用特效</li>
+                            <li>• 对比度过高</li>
+                            <li>• 阅读体验差</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4 text-red-400">响应式问题</h3>
+                        <p class="text-slate-300 mb-4">
+                            移动端显示不佳，字体大小变化过大，布局在小屏幕上显示异常。
+                        </p>
+                        <ul class="text-sm text-slate-400 space-y-2">
+                            <li>• 移动端适配差</li>
+                            <li>• 字体大小不合理</li>
+                            <li>• 布局错乱</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Overview -->
+        <section class="py-20" style="background: var(--bg-primary);" id="improvements">
+            <div class="container">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    ✨ 我们的解决方案
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Left Column -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-emerald-400">设计原则</h3>
+                        <div class="space-y-6">
+                            <div class="improvement-list">
+                                <h4>🎯 简洁优先</h4>
+                                <ul>
+                                    <li>移除不必要的视觉效果</li>
+                                    <li>统一的颜色系统</li>
+                                    <li>清晰的视觉层次</li>
+                                    <li>专注于内容可读性</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="improvement-list">
+                                <h4>📱 响应式优先</h4>
+                                <ul>
+                                    <li>移动端友好的布局</li>
+                                    <li>合理的字体大小</li>
+                                    <li>触摸友好的交互</li>
+                                    <li>快速加载性能</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-emerald-400">技术改进</h3>
+                        <div class="space-y-6">
+                            <div class="improvement-list">
+                                <h4>🔧 代码优化</h4>
+                                <ul>
+                                    <li>统一的 CSS 变量系统</li>
+                                    <li>模块化的组件设计</li>
+                                    <li>减少重复代码</li>
+                                    <li>提高可维护性</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="improvement-list">
+                                <h4>🎨 视觉系统</h4>
+                                <ul>
+                                    <li>现代化的 Slate 色调</li>
+                                    <li>合理的对比度</li>
+                                    <li>一致的间距系统</li>
+                                    <li>优雅的交互效果</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before/After Comparison -->
+        <section class="py-20" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    📊 前后对比
+                </h2>
+                
+                <div class="comparison-section">
+                    <h3 class="text-xl font-semibold mb-4 text-emerald-400">导航栏对比</h3>
+                    <div class="before-after">
+                        <div class="before">
+                            <h4 class="text-lg font-semibold mb-3" style="color: #39ff14;">之前 (过度复杂)</h4>
+                            <ul class="text-sm space-y-2" style="color: #c0c0c0;">
+                                <li>• 复杂的渐变背景</li>
+                                <li>• 过多的发光效果</li>
+                                <li>• 不一致的颜色使用</li>
+                                <li>• 过度的动画效果</li>
+                            </ul>
+                        </div>
+                        <div class="after">
+                            <h4 class="text-lg font-semibold mb-3 text-emerald-400">之后 (简洁现代)</h4>
+                            <ul class="text-sm space-y-2 text-slate-300">
+                                <li>• 简洁的半透明背景</li>
+                                <li>• 统一的颜色系统</li>
+                                <li>• 清晰的视觉层次</li>
+                                <li>• 优雅的悬停效果</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-section">
+                    <h3 class="text-xl font-semibold mb-4 text-emerald-400">卡片设计对比</h3>
+                    <div class="before-after">
+                        <div class="before">
+                            <h4 class="text-lg font-semibold mb-3" style="color: #39ff14;">之前 (视觉过载)</h4>
+                            <ul class="text-sm space-y-2" style="color: #c0c0c0;">
+                                <li>• 复杂的渐变边框</li>
+                                <li>• 过多的阴影效果</li>
+                                <li>• 不必要的动画</li>
+                                <li>• 分散注意力的特效</li>
+                            </ul>
+                        </div>
+                        <div class="after">
+                            <h4 class="text-lg font-semibold mb-3 text-emerald-400">之后 (专注内容)</h4>
+                            <ul class="text-sm space-y-2 text-slate-300">
+                                <li>• 简洁的边框设计</li>
+                                <li>• 适度的阴影效果</li>
+                                <li>• 流畅的交互动画</li>
+                                <li>• 突出内容的设计</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Features -->
+        <section class="py-20" style="background: var(--bg-primary);">
+            <div class="container">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    🚀 新功能特性
+                </h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">⚡</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">性能优化</h3>
+                        <p class="text-slate-300">
+                            移除不必要的CSS和JavaScript，减少页面加载时间，
+                            提供更流畅的用户体验。
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">📱</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">移动优先</h3>
+                        <p class="text-slate-300">
+                            重新设计的响应式布局，确保在所有设备上都有
+                            出色的显示效果和用户体验。
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">🎨</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">现代设计</h3>
+                        <p class="text-slate-300">
+                            采用现代化的设计语言，简洁明了的视觉风格，
+                            提升品牌形象和用户认知。
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">🔧</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">易于维护</h3>
+                        <p class="text-slate-300">
+                            重构的代码结构，统一的样式系统，
+                            大大降低了维护成本和开发难度。
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">♿</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">可访问性</h3>
+                        <p class="text-slate-300">
+                            改善色彩对比度，优化键盘导航，
+                            确保所有用户都能轻松访问网站内容。
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="text-4xl mb-4 text-center">🎯</div>
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">用户体验</h3>
+                        <p class="text-slate-300">
+                            专注于用户需求，简化导航结构，
+                            提供更直观、更高效的信息获取方式。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20" style="background: var(--bg-secondary);">
+            <div class="container text-center">
+                <h2 class="text-3xl font-bold mb-6">
+                    🎉 体验新设计
+                </h2>
+                <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+                    新的 Oraxia.online 设计已经上线！
+                    体验更简洁、更现代、更易用的蜘蛛女王资源中心。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/index.html" class="btn-primary">
+                        🏠 访问新主页
+                    </a>
+                    <a href="/abilities.html" class="btn-secondary">
+                        🕷️ 查看技能页面
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia Logo" class="w-10 h-10 logo mr-3">
+                    <span class="text-xl font-bold text-emerald-400">Oraxia.online</span>
+                </div>
+                <p class="text-slate-400 mb-6">
+                    全新设计的 Oraxia 资源中心 - 简洁、现代、易用
+                </p>
+                <div class="flex justify-center space-x-6">
+                    <a href="/" class="footer-link">返回主页</a>
+                    <a href="/dark-venom-web.html" class="footer-link">查看旧版</a>
+                    <a href="/color-test.html" class="footer-link">颜色测试</a>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs pt-6 border-t border-slate-600 text-slate-500 mt-8">
+                <p>&copy; 2024 Oraxia.online - 重新设计，更好体验</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 添加平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
