@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia 蜘蛛女王主题布局 - Spider Queen Design</title>
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.3">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 蜘蛛女王主题样式 */
+        :root {
+            --spider-primary: #0a0a0a;        /* 深黑色 */
+            --spider-secondary: #1a1a1a;      /* 暗灰色 */
+            --venom-green: #39ff14;           /* 毒液绿 */
+            --toxic-purple: #8b00ff;          /* 毒紫色 */
+            --web-silver: #c0c0c0;            /* 蛛网银色 */
+            --danger-red: #ff0040;            /* 危险红 */
+        }
+        
+        body {
+            background: var(--spider-primary);
+            color: var(--web-silver);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* 蜘蛛网背景 */
+        .spider-web-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 0, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 49%, rgba(57, 255, 20, 0.05) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(57, 255, 20, 0.05) 50%, transparent 51%);
+            animation: webPulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes webPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* 蜘蛛女王导航 */
+        .spider-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--venom-green);
+            position: relative;
+        }
+        
+        .spider-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--venom-green) 20%, 
+                var(--toxic-purple) 50%, 
+                var(--venom-green) 80%, 
+                transparent 100%);
+            animation: venomFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes venomFlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        .spider-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--venom-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .spider-logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+        }
+        
+        .spider-nav-link {
+            color: var(--web-silver);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .spider-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            border-radius: 0.5rem;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+        
+        .spider-nav-link:hover::before {
+            width: 100%;
+        }
+        
+        .spider-nav-link:hover {
+            color: var(--spider-primary);
+            transform: translateY(-2px);
+        }
+        
+        /* 蜘蛛女王英雄区域 */
+        .spider-hero {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(57, 255, 20, 0.1) 0%, transparent 70%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .spider-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/images/oraxia-hero.jpg') center/cover;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .spider-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .spider-title {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple), var(--venom-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .spider-subtitle {
+            font-size: 1.5rem;
+            color: var(--venom-green);
+            margin-bottom: 2rem;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .spider-description {
+            font-size: 1.2rem;
+            color: var(--web-silver);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        
+        /* 毒液按钮 */
+        .venom-btn {
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            color: var(--spider-primary);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin: 0 1rem;
+            display: inline-block;
+        }
+        
+        .venom-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .venom-btn:hover::before {
+            left: 100%;
+        }
+        
+        .venom-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+        
+        .venom-btn-secondary {
+            background: transparent;
+            color: var(--venom-green);
+            border: 2px solid var(--venom-green);
+        }
+        
+        .venom-btn-secondary:hover {
+            background: var(--venom-green);
+            color: var(--spider-primary);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+        
+        /* 蛛网状能力展示 */
+        .spider-abilities {
+            padding: 5rem 0;
+            background: var(--spider-secondary);
+            position: relative;
+        }
+        
+        .spider-abilities::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        .spider-abilities-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .web-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .web-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid var(--venom-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .web-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 4s linear infinite;
+            z-index: -1;
+        }
+        
+        .web-card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--spider-secondary);
+            border-radius: 1rem;
+            z-index: -1;
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .web-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(57, 255, 20, 0.3);
+        }
+        
+        .web-icon {
+            font-size: 3rem;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        
+        .web-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .web-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        /* 毒液滴落动画 */
+        .venom-drops {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .venom-drop {
+            position: absolute;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, var(--venom-green), transparent);
+            border-radius: 50%;
+            animation: venomFall 3s linear infinite;
+        }
+        
+        @keyframes venomFall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+        .venom-drop:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .venom-drop:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+        .venom-drop:nth-child(3) { left: 30%; animation-delay: 1s; }
+        .venom-drop:nth-child(4) { left: 40%; animation-delay: 1.5s; }
+        .venom-drop:nth-child(5) { left: 50%; animation-delay: 2s; }
+        .venom-drop:nth-child(6) { left: 60%; animation-delay: 2.5s; }
+        .venom-drop:nth-child(7) { left: 70%; animation-delay: 0.8s; }
+        .venom-drop:nth-child(8) { left: 80%; animation-delay: 1.2s; }
+        .venom-drop:nth-child(9) { left: 90%; animation-delay: 1.8s; }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .spider-title {
+                font-size: 2.5rem;
+            }
+            
+            .spider-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .spider-description {
+                font-size: 1rem;
+            }
+            
+            .web-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .venom-btn {
+                margin: 0.5rem;
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+        
+        /* 蜘蛛腿装饰 */
+        .spider-legs {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--venom-green), transparent);
+            transform: translateY(-50%);
+            z-index: -1;
+            animation: legsPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes legsPulse {
+            0%, 100% { opacity: 0.3; transform: translateY(-50%) scaleY(1); }
+            50% { opacity: 0.8; transform: translateY(-50%) scaleY(3); }
+        }
+        
+        .spider-legs::before,
+        .spider-legs::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--toxic-purple), transparent);
+        }
+        
+        .spider-legs::before {
+            top: -20px;
+            transform: rotate(15deg);
+        }
+        
+        .spider-legs::after {
+            top: 20px;
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 蜘蛛网背景 -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- 蜘蛛腿装饰 -->
+    <div class="spider-legs"></div>
+    
+    <!-- 毒液滴落动画 -->
+    <div class="venom-drops">
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+        <div class="venom-drop"></div>
+    </div>
+    
+    <!-- 蜘蛛女王导航 -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/builds" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/blog" class="spider-nav-link">📚 Blog</a>
+                    <a href="/unlock-guide" class="spider-nav-link">🔓 Unlock</a>
+                    <a href="/showcase" class="spider-nav-link">🎥 Showcase</a>
+                    <a href="/community" class="spider-nav-link">👥 Community</a>
+                </div>
+                
+                <button class="md:hidden" style="color: var(--venom-green);">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 蜘蛛女王英雄区域 -->
+    <section class="spider-hero">
+        <div class="spider-hero-content">
+            <h1 class="spider-title">ORAXIA</h1>
+            <p class="spider-subtitle">🕷️ SPIDER QUEEN 蜘蛛女王 🕷️</p>
+            <p class="spider-description">
+                进入黑暗的蛛网世界，掌控致命的毒液之力。<br>
+                Oraxia 不仅是 Warframe 的蜘蛛女王，更是恐惧的化身。<br>
+                在她的领域中，敌人只有两种选择：臣服或死亡。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="/abilities" class="venom-btn">
+                    🕷️ 释放毒液之力
+                </a>
+                <a href="/builds" class="venom-btn venom-btn-secondary">
+                    🛡️ 构建蛛网帝国
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 蛛网状能力展示 -->
+    <section class="spider-abilities">
+        <div class="spider-abilities-content">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        🕸️ 蜘蛛女王的致命武器库
+                    </h2>
+                    <p class="text-xl" style="color: var(--web-silver);">
+                        每一项能力都是为了统治战场而生
+                    </p>
+                </div>
+                
+                <div class="web-grid">
+                    <div class="web-card">
+                        <span class="web-icon">🕷️</span>
+                        <h3 class="web-title">毒液之咬</h3>
+                        <p class="web-description">
+                            释放致命毒液，腐蚀敌人的护甲和血肉。每一次攻击都带有剧毒伤害，让敌人在痛苦中慢慢死去。
+                        </p>
+                    </div>
+                    
+                    <div class="web-card">
+                        <span class="web-icon">🕸️</span>
+                        <h3 class="web-title">蛛网陷阱</h3>
+                        <p class="web-description">
+                            编织无形的蛛网，困住所有胆敢接近的敌人。在蛛网中，她是绝对的主宰，敌人只能任其摆布。
+                        </p>
+                    </div>
+                    
+                    <div class="web-card">
+                        <span class="web-icon">🦂</span>
+                        <h3 class="web-title">毒液爆发</h3>
+                        <p class="web-description">
+                            引爆体内的毒液，造成大范围的毒素伤害。这是蜘蛛女王最恐怖的能力，能够清空整个战场。
+                        </p>
+                    </div>
+                    
+                    <div class="web-card">
+                        <span class="web-icon">👁️</span>
+                        <h3 class="web-title">蜘蛛感知</h3>
+                        <p class="web-description">
+                            感知蛛网中的每一次震动，洞察敌人的行动。没有什么能够逃过蜘蛛女王的感知。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 返回选项 -->
+    <section class="py-20" style="background: var(--spider-primary);">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                🕷️ 选择你的道路
+            </h2>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/index.html" class="venom-btn">
+                    🏠 应用蜘蛛主题
+                </a>
+                <a href="/new-layout-prototype.html" class="venom-btn venom-btn-secondary">
+                    🔄 返回简洁版本
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // 动态生成更多毒液滴落效果
+        function createVenomDrop() {
+            const drop = document.createElement('div');
+            drop.className = 'venom-drop';
+            drop.style.left = Math.random() * 100 + '%';
+            drop.style.animationDelay = Math.random() * 3 + 's';
+            drop.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            
+            document.querySelector('.venom-drops').appendChild(drop);
+            
+            setTimeout(() => {
+                drop.remove();
+            }, 5000);
+        }
+        
+        // 每隔一段时间生成新的毒液滴落
+        setInterval(createVenomDrop, 800);
+        
+        // 鼠标移动时的蛛网效果
+        document.addEventListener('mousemove', (e) => {
+            const webBg = document.querySelector('.spider-web-bg');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            webBg.style.background = `
+                radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(57, 255, 20, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at ${(1-x) * 100}% ${(1-y) * 100}%, rgba(139, 0, 255, 0.2) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 49%, rgba(57, 255, 20, 0.05) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(57, 255, 20, 0.05) 50%, transparent 51%)
+            `;
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

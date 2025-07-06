@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Builds - Spider Queen Build Configurations | Warframe Guide</title>
+    <meta name="description" content="Discover the best Oraxia builds for Warframe. Complete build configurations for every playstyle - from beginner setups to advanced Steel Path configurations.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.5">
+    
+    <style>
+        /* Spider Queen Theme */
+        :root {
+            --spider-primary: #0a0a0a;
+            --spider-secondary: #1a1a1a;
+            --venom-green: #39ff14;
+            --toxic-purple: #8b00ff;
+            --web-silver: #c0c0c0;
+        }
+        
+        body {
+            background: var(--spider-primary);
+            color: var(--web-silver);
+            overflow-x: hidden;
+        }
+        
+        /* Spider Web Background */
+        .spider-web-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        /* Navigation */
+        .spider-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--venom-green);
+        }
+        
+        .spider-logo {
+            border: 3px solid var(--venom-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+        
+        .spider-nav-link {
+            color: var(--web-silver);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .spider-nav-link:hover {
+            color: var(--venom-green);
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple), var(--venom-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.5rem;
+            color: var(--web-silver);
+            margin-bottom: 2rem;
+        }
+        
+        .build-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid var(--venom-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .build-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(57, 255, 20, 0.2);
+        }
+        
+        .build-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .build-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mod-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .mod-item {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid var(--venom-green);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 500;
+            color: var(--venom-green);
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased">
+    <!-- Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/blog/" class="spider-nav-link">📚 Blog</a>
+                    <a href="/builds.html" class="spider-nav-link" style="color: var(--venom-green);">🛡️ Builds</a>
+                    <a href="/unlock-guide.html" class="spider-nav-link">🔓 Unlock</a>
+                    <a href="/showcase.html" class="spider-nav-link">🎥 Showcase</a>
+                    <a href="/community.html" class="spider-nav-link">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container mx-auto px-4">
+                <h1 class="page-title">🛡️ ORAXIA BUILDS</h1>
+                <p class="page-subtitle">Master the Spider Queen with these optimized build configurations</p>
+            </div>
+        </section>
+
+        <!-- Build Configurations -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <!-- Beginner Build -->
+                    <div class="build-card">
+                        <h2 class="build-title">🌟 Beginner Spider Queen Build</h2>
+                        <p class="build-description">
+                            Perfect for new Tenno learning Oraxia's abilities. This build focuses on survivability and ease of use while maintaining decent damage output.
+                        </p>
+                        <div class="mod-list">
+                            <div class="mod-item">Vitality</div>
+                            <div class="mod-item">Steel Fiber</div>
+                            <div class="mod-item">Intensify</div>
+                            <div class="mod-item">Streamline</div>
+                            <div class="mod-item">Continuity</div>
+                            <div class="mod-item">Stretch</div>
+                            <div class="mod-item">Flow</div>
+                            <div class="mod-item">Redirection</div>
+                        </div>
+                    </div>
+
+                    <!-- DPS Build -->
+                    <div class="build-card">
+                        <h2 class="build-title">⚡ High DPS Venom Build</h2>
+                        <p class="build-description">
+                            Maximize Oraxia's damage potential with this high-damage configuration. Perfect for clearing high-level enemies and Steel Path content.
+                        </p>
+                        <div class="mod-list">
+                            <div class="mod-item">Blind Rage</div>
+                            <div class="mod-item">Transient Fortitude</div>
+                            <div class="mod-item">Intensify</div>
+                            <div class="mod-item">Power Drift</div>
+                            <div class="mod-item">Primed Flow</div>
+                            <div class="mod-item">Fleeting Expertise</div>
+                            <div class="mod-item">Stretch</div>
+                            <div class="mod-item">Cunning Drift</div>
+                        </div>
+                    </div>
+
+                    <!-- Tank Build -->
+                    <div class="build-card">
+                        <h2 class="build-title">🛡️ Immortal Spider Tank</h2>
+                        <p class="build-description">
+                            Ultimate survivability build for the toughest missions. Become an unstoppable force with maximum health, armor, and damage reduction.
+                        </p>
+                        <div class="mod-list">
+                            <div class="mod-item">Umbral Vitality</div>
+                            <div class="mod-item">Umbral Fiber</div>
+                            <div class="mod-item">Umbral Intensify</div>
+                            <div class="mod-item">Adaptation</div>
+                            <div class="mod-item">Quick Thinking</div>
+                            <div class="mod-item">Primed Flow</div>
+                            <div class="mod-item">Rage</div>
+                            <div class="mod-item">Hunter Adrenaline</div>
+                        </div>
+                    </div>
+
+                    <!-- Speed Build -->
+                    <div class="build-card">
+                        <h2 class="build-title">💨 Lightning Fast Spider</h2>
+                        <p class="build-description">
+                            Optimize for speed and mobility. Perfect for spy missions, rescue operations, and general map traversal with the Spider Queen's agility.
+                        </p>
+                        <div class="mod-list">
+                            <div class="mod-item">Rush</div>
+                            <div class="mod-item">Armored Agility</div>
+                            <div class="mod-item">Streamline</div>
+                            <div class="mod-item">Fleeting Expertise</div>
+                            <div class="mod-item">Natural Talent</div>
+                            <div class="mod-item">Mobilize</div>
+                            <div class="mod-item">Maglev</div>
+                            <div class="mod-item">Cunning Drift</div>
+                        </div>
+                    </div>
+
+                    <!-- Steel Path Build -->
+                    <div class="build-card">
+                        <h2 class="build-title">🔥 Steel Path Destroyer</h2>
+                        <p class="build-description">
+                            The ultimate endgame build for Steel Path missions. Balanced between damage, survivability, and utility for the most challenging content.
+                        </p>
+                        <div class="mod-list">
+                            <div class="mod-item">Umbral Intensify</div>
+                            <div class="mod-item">Umbral Vitality</div>
+                            <div class="mod-item">Transient Fortitude</div>
+                            <div class="mod-item">Blind Rage</div>
+                            <div class="mod-item">Primed Continuity</div>
+                            <div class="mod-item">Augur Reach</div>
+                            <div class="mod-item">Adaptation</div>
+                            <div class="mod-item">Rolling Guard</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-16 text-center">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    Ready to Dominate the Origin System?
+                </h2>
+                <p class="text-xl mb-8" style="color: var(--web-silver);">
+                    Try these builds and become the ultimate Spider Queen
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="/abilities.html" class="bg-gradient-to-r from-green-400 to-purple-500 text-black px-8 py-3 rounded-full font-bold hover:transform hover:scale-105 transition-all">
+                        🕷️ Learn Abilities
+                    </a>
+                    <a href="/community.html" class="border-2 border-green-400 text-green-400 px-8 py-3 rounded-full font-bold hover:bg-green-400 hover:text-black transition-all">
+                        👥 Join Community
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html> 

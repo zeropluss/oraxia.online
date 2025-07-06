@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Builds - Complete Spider Queen Configurations | Single Page</title>
+    <meta name="description" content="Master all Oraxia builds in one comprehensive single page. From beginner to Steel Path configurations for Warframe's Spider Queen.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.7">
+    
+    <style>
+        /* Perfect Symmetric Build Layout */
+        .builds-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .build-card {
+            background: rgba(26, 26, 26, 0.95);
+            border: 2px solid var(--venom-green);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .build-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 8s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .build-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(57, 255, 20, 0.3);
+            border-color: var(--toxic-purple);
+        }
+        
+        .build-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .build-name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .build-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .mod-slot {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid var(--venom-green);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--venom-green);
+        }
+        
+        .build-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-box {
+            background: rgba(139, 0, 255, 0.1);
+            border: 1px solid var(--toxic-purple);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--toxic-purple);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--venom-green);
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Perfect Center Navigation */
+        .center-nav {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.3);
+            border: 2px solid var(--venom-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: var(--venom-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+        }
+        
+        .nav-dot:hover {
+            transform: scale(1.2);
+            background: var(--toxic-purple);
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased" style="background: var(--spider-primary); color: var(--web-silver);">
+    <!-- Symmetric Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Fixed Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities-single-page.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/builds-single-page.html" class="spider-nav-link" style="color: var(--venom-green);">🛡️ Builds</a>
+                    <a href="/community-single-page.html" class="spider-nav-link">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Perfect Center Navigation -->
+    <div class="center-nav">
+        <div class="nav-dot active" data-section="hero"></div>
+        <div class="nav-dot" data-section="beginner"></div>
+        <div class="nav-dot" data-section="advanced"></div>
+        <div class="nav-dot" data-section="endgame"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="builds-hero">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-6xl font-bold mb-6" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🛡️ ORAXIA BUILDS
+                </h1>
+                <p class="text-2xl mb-8" style="color: var(--web-silver);">
+                    Complete Spider Queen Configurations
+                </p>
+                <p class="text-lg mb-12 max-w-4xl mx-auto" style="color: var(--web-silver); opacity: 0.8;">
+                    From beginner-friendly setups to advanced Steel Path configurations. 
+                    Master every build with detailed mod recommendations, stat priorities, and tactical applications.
+                </p>
+                
+                <!-- Scroll Indicator -->
+                <div class="animate-bounce">
+                    <svg class="w-6 h-6 mx-auto" style="color: var(--venom-green);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beginner Builds Section -->
+        <section id="beginner" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🌟 BEGINNER BUILDS
+                </h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- Starter Build -->
+                    <div class="build-card">
+                        <div class="build-icon">🕷️</div>
+                        <h3 class="build-name">Spider Queen Starter</h3>
+                        <p class="build-description">
+                            Perfect introduction to Oraxia's abilities. Focuses on ability range and duration 
+                            with easily obtainable mods for new players.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Vitality</div>
+                            <div class="mod-slot">Redirection</div>
+                            <div class="mod-slot">Stretch</div>
+                            <div class="mod-slot">Continuity</div>
+                            <div class="mod-slot">Streamline</div>
+                            <div class="mod-slot">Intensify</div>
+                            <div class="mod-slot">Flow</div>
+                            <div class="mod-slot">Steel Fiber</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">1,200</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Shields</div>
+                                <div class="stat-value">900</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">145%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">128%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">130%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">130%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Balanced Build -->
+                    <div class="build-card">
+                        <div class="build-icon">⚖️</div>
+                        <h3 class="build-name">Balanced Spider</h3>
+                        <p class="build-description">
+                            Well-rounded configuration for most content. Balances all stats for versatile gameplay 
+                            in various mission types.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Primed Vitality</div>
+                            <div class="mod-slot">Primed Continuity</div>
+                            <div class="mod-slot">Overextended</div>
+                            <div class="mod-slot">Transient Fortitude</div>
+                            <div class="mod-slot">Streamline</div>
+                            <div class="mod-slot">Primed Flow</div>
+                            <div class="mod-slot">Augur Reach</div>
+                            <div class="mod-slot">Adaptation</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">1,800</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Armor</div>
+                                <div class="stat-value">450</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">235%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">154%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">130%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">155%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Builds Section -->
+        <section id="advanced" class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.05), rgba(139, 0, 255, 0.05));">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🔥 ADVANCED BUILDS
+                </h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- DPS Build -->
+                    <div class="build-card">
+                        <div class="build-icon">💀</div>
+                        <h3 class="build-name">Venom Assassin</h3>
+                        <p class="build-description">
+                            Maximum damage output focusing on Widow's Bite and Silk Lash synergy. 
+                            Optimized for quick eliminations and high-level content.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Umbral Vitality</div>
+                            <div class="mod-slot">Umbral Intensify</div>
+                            <div class="mod-slot">Blind Rage</div>
+                            <div class="mod-slot">Transient Fortitude</div>
+                            <div class="mod-slot">Primed Continuity</div>
+                            <div class="mod-slot">Stretch</div>
+                            <div class="mod-slot">Primed Flow</div>
+                            <div class="mod-slot">Growing Power</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">2,200</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Armor</div>
+                                <div class="stat-value">600</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">145%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">154%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">55%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">299%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tank Build -->
+                    <div class="build-card">
+                        <div class="build-icon">🛡️</div>
+                        <h3 class="build-name">Immortal Queen</h3>
+                        <p class="build-description">
+                            Ultimate survival build with maximum health, armor, and damage resistance. 
+                            Perfect for endurance runs and Steel Path missions.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Umbral Vitality</div>
+                            <div class="mod-slot">Umbral Fiber</div>
+                            <div class="mod-slot">Adaptation</div>
+                            <div class="mod-slot">Rolling Guard</div>
+                            <div class="mod-slot">Primed Continuity</div>
+                            <div class="mod-slot">Stretch</div>
+                            <div class="mod-slot">Streamline</div>
+                            <div class="mod-slot">Primed Flow</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">3,500</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Armor</div>
+                                <div class="stat-value">1,200</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">145%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">154%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">130%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">100%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Endgame Builds Section -->
+        <section id="endgame" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    👑 ENDGAME BUILDS
+                </h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- Steel Path Build -->
+                    <div class="build-card">
+                        <div class="build-icon">⚔️</div>
+                        <h3 class="build-name">Steel Path Dominator</h3>
+                        <p class="build-description">
+                            Specialized for Steel Path content with perfect balance of damage and survivability. 
+                            Includes Arcane synergies and Helminth abilities.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Umbral Vitality</div>
+                            <div class="mod-slot">Umbral Intensify</div>
+                            <div class="mod-slot">Umbral Fiber</div>
+                            <div class="mod-slot">Adaptation</div>
+                            <div class="mod-slot">Primed Continuity</div>
+                            <div class="mod-slot">Overextended</div>
+                            <div class="mod-slot">Fleeting Expertise</div>
+                            <div class="mod-slot">Gloom (Helminth)</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">2,800</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Armor</div>
+                                <div class="stat-value">900</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">235%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">108%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">170%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">178%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speed Build -->
+                    <div class="build-card">
+                        <div class="build-icon">⚡</div>
+                        <h3 class="build-name">Lightning Spider</h3>
+                        <p class="build-description">
+                            Ultimate speed clearing build with maximum efficiency and range. 
+                            Perfect for farming and quick mission completion.
+                        </p>
+                        
+                        <div class="mod-grid">
+                            <div class="mod-slot">Vitality</div>
+                            <div class="mod-slot">Natural Talent</div>
+                            <div class="mod-slot">Overextended</div>
+                            <div class="mod-slot">Stretch</div>
+                            <div class="mod-slot">Streamline</div>
+                            <div class="mod-slot">Fleeting Expertise</div>
+                            <div class="mod-slot">Primed Flow</div>
+                            <div class="mod-slot">Speed Drift</div>
+                        </div>
+                        
+                        <div class="build-stats">
+                            <div class="stat-box">
+                                <div class="stat-label">Health</div>
+                                <div class="stat-value">1,500</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Speed</div>
+                                <div class="stat-value">1.35</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Range</div>
+                                <div class="stat-value">280%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">68%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Efficiency</div>
+                                <div class="stat-value">190%</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-value">70%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(139, 0, 255, 0.1));">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ BUILD YOUR PERFECT SPIDER
+                </h2>
+                <p class="text-xl mb-12" style="color: var(--web-silver);">
+                    Ready to dominate with optimized Oraxia builds?
+                </p>
+                <div class="flex justify-center gap-8">
+                    <a href="/abilities-single-page.html" class="venom-btn">
+                        🕷️ Learn Abilities
+                    </a>
+                    <a href="/community-single-page.html" class="venom-btn venom-btn-secondary">
+                        👥 Share Builds
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        // Smooth scrolling navigation
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const section = dot.dataset.section;
+                document.getElementById(section).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Update active navigation dot on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'beginner', 'advanced', 'endgame'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const dot = document.querySelector(`[data-section="${section}"]`);
+                
+                if (element && dot && element.offsetTop <= scrollPos && element.offsetTop + element.offsetHeight > scrollPos) {
+                    document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

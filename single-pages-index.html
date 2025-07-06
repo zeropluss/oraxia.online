@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Single Pages - Complete Spider Queen Collection</title>
+    <meta name="description" content="Access all Oraxia single-page guides in one place. Complete, symmetric, and focused content for Warframe's Spider Queen.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.7">
+    
+    <style>
+        /* Perfect Symmetric Index Layout */
+        .index-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-card {
+            background: rgba(26, 26, 26, 0.95);
+            border: 2px solid var(--venom-green);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .page-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 8s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .page-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 40px 80px rgba(57, 255, 20, 0.3);
+            border-color: var(--toxic-purple);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .page-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--venom-green);
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-features li {
+            background: rgba(57, 255, 20, 0.1);
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--venom-green);
+            color: var(--web-silver);
+            font-size: 0.9rem;
+        }
+        
+        .visit-btn {
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            color: var(--spider-primary);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+        }
+        
+        .visit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(57, 255, 20, 0.4);
+            text-decoration: none;
+            color: var(--spider-primary);
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Perfect Center Features */
+        .center-features {
+            position: relative;
+        }
+        
+        .center-features::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: var(--venom-green);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased" style="background: var(--spider-primary); color: var(--web-silver);">
+    <!-- Symmetric Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Fixed Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/single-pages-index.html" class="spider-nav-link" style="color: var(--venom-green);">📚 Single Pages</a>
+                    <a href="/blog/" class="spider-nav-link">📝 Blog</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="index-hero">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-6xl font-bold mb-6" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    📚 ORAXIA SINGLE PAGES
+                </h1>
+                <p class="text-2xl mb-8" style="color: var(--web-silver);">
+                    Complete Spider Queen Collection
+                </p>
+                <p class="text-lg mb-12 max-w-4xl mx-auto" style="color: var(--web-silver); opacity: 0.8;">
+                    Access comprehensive, symmetric, and focused single-page guides for every aspect of Oraxia. 
+                    Each page is perfectly balanced and contains everything you need to know about that topic.
+                </p>
+                
+                <!-- Scroll Indicator -->
+                <div class="animate-bounce">
+                    <svg class="w-6 h-6 mx-auto" style="color: var(--venom-green);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Single Pages Grid -->
+        <section class="py-20 center-features" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ CHOOSE YOUR FOCUS
+                </h2>
+                
+                <div class="page-grid">
+                    <!-- Abilities Single Page -->
+                    <a href="/abilities-single-page.html" class="page-card">
+                        <div class="page-icon">🕷️</div>
+                        <h3 class="page-title">Abilities Guide</h3>
+                        <p class="page-description">
+                            Master all four Oraxia abilities with detailed mechanics, synergies, and strategic applications in one comprehensive page.
+                        </p>
+                        <ul class="page-features">
+                            <li>🦷 Complete Widow's Bite breakdown</li>
+                            <li>🕸️ Silk Lash mechanics and combos</li>
+                            <li>🕷️ Web Cocoon tactical usage</li>
+                            <li>👑 Brood Mother transformation guide</li>
+                            <li>🔗 Ability synergies and combos</li>
+                        </ul>
+                        <div class="visit-btn">Explore Abilities</div>
+                    </a>
+
+                    <!-- Builds Single Page -->
+                    <a href="/builds-single-page.html" class="page-card">
+                        <div class="page-icon">🛡️</div>
+                        <h3 class="page-title">Builds Collection</h3>
+                        <p class="page-description">
+                            Complete build configurations from beginner to Steel Path level. Every mod, stat, and strategy explained in detail.
+                        </p>
+                        <ul class="page-features">
+                            <li>🌟 Beginner-friendly starter builds</li>
+                            <li>⚖️ Balanced all-content configurations</li>
+                            <li>💀 High-DPS damage builds</li>
+                            <li>🛡️ Tank and survival setups</li>
+                            <li>⚔️ Steel Path specialized builds</li>
+                        </ul>
+                        <div class="visit-btn">View Builds</div>
+                    </a>
+
+                    <!-- Community Single Page -->
+                    <a href="/community-single-page.html" class="page-card">
+                        <div class="page-icon">👥</div>
+                        <h3 class="page-title">Community Hub</h3>
+                        <p class="page-description">
+                            Connect with fellow Spider Queen enthusiasts across all platforms. Events, showcases, and social features in one place.
+                        </p>
+                        <ul class="page-features">
+                            <li>💬 Discord server access</li>
+                            <li>🔴 Reddit community links</li>
+                            <li>📺 YouTube channel showcase</li>
+                            <li>🏆 Weekly tournaments</li>
+                            <li>🎨 Community galleries</li>
+                        </ul>
+                        <div class="visit-btn">Join Community</div>
+                    </a>
+
+                    <!-- Main Site -->
+                    <a href="/" class="page-card">
+                        <div class="page-icon">🏠</div>
+                        <h3 class="page-title">Main Site</h3>
+                        <p class="page-description">
+                            Return to the main Oraxia website with navigation to all sections, blog posts, and comprehensive site features.
+                        </p>
+                        <ul class="page-features">
+                            <li>🕸️ Complete site navigation</li>
+                            <li>📚 Blog and articles</li>
+                            <li>🎥 Video showcases</li>
+                            <li>🔓 Unlock guides</li>
+                            <li>📱 Mobile-optimized design</li>
+                        </ul>
+                        <div class="visit-btn">Visit Main Site</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Comparison -->
+        <section class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.05), rgba(139, 0, 255, 0.05));">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    ⚖️ SINGLE PAGE ADVANTAGES
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">Focused Content</h3>
+                        <p style="color: var(--web-silver);">
+                            Each single page contains everything about one topic. No navigation needed, 
+                            just scroll through comprehensive, organized information.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">⚖️</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">Perfect Symmetry</h3>
+                        <p style="color: var(--web-silver);">
+                            Completely symmetric layouts with perfect left-right and top-bottom balance. 
+                            Visually pleasing and easy to follow design.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">📱</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">Mobile Optimized</h3>
+                        <p style="color: var(--web-silver);">
+                            Responsive design that works perfectly on all devices. 
+                            Smooth scrolling navigation and touch-friendly interfaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ START YOUR SPIDER QUEEN JOURNEY
+                </h2>
+                <p class="text-xl mb-12" style="color: var(--web-silver);">
+                    Choose your focus and dive deep into the world of Oraxia
+                </p>
+                <div class="flex justify-center gap-8 flex-wrap">
+                    <a href="/abilities-single-page.html" class="venom-btn">
+                        🕷️ Learn Abilities
+                    </a>
+                    <a href="/builds-single-page.html" class="venom-btn venom-btn-secondary">
+                        🛡️ View Builds
+                    </a>
+                    <a href="/community-single-page.html" class="venom-btn">
+                        👥 Join Community
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Perfect Symmetric Footer -->
+    <footer style="background: var(--spider-primary); border-top: 2px solid var(--venom-green); position: relative;">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-4/5 h-0.5 bg-gradient-to-r from-transparent via-green-400 to-transparent animate-pulse"></div>
+        
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex justify-center items-center mb-6">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia" class="w-16 h-16 rounded-full border-2 border-green-400 shadow-lg shadow-green-400/30">
+                </div>
+                
+                <div class="flex justify-center items-center gap-8 mb-6 flex-wrap">
+                    <a href="/" class="text-gray-400 hover:text-green-400 transition-colors">Home</a>
+                    <a href="/abilities-single-page.html" class="text-gray-400 hover:text-green-400 transition-colors">Abilities</a>
+                    <a href="/builds-single-page.html" class="text-gray-400 hover:text-green-400 transition-colors">Builds</a>
+                    <a href="/community-single-page.html" class="text-gray-400 hover:text-green-400 transition-colors">Community</a>
+                </div>
+                
+                <div class="flex justify-center items-center mb-6">
+                    <div class="w-16 h-0.5 bg-green-400"></div>
+                    <div class="w-4 h-4 mx-4 bg-gradient-to-r from-green-400 to-purple-500 rounded-full"></div>
+                    <div class="w-16 h-0.5 bg-purple-500"></div>
+                </div>
+                
+                <p class="text-gray-500 text-sm">
+                    © 2024 Oraxia.online • Spider Queen Single Pages • All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        // Smooth hover effects for page cards
+        document.querySelectorAll('.page-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Symmetric mouse interaction effect
+        document.addEventListener('mousemove', (e) => {
+            const webBg = document.querySelector('.spider-web-bg');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const centerX = 0.5;
+            const centerY = 0.5;
+            const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+            
+            webBg.style.background = `
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, ${0.1 + distanceFromCenter * 0.1}) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%)
+            `;
+        });
+    </script>
+</body>
+</html> 

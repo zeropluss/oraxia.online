@@ -46,7 +46,471 @@
     
     <!-- Styles -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.3">
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.7">
+    
+    <style>
+        /* 蜘蛛女王对称主题样式 */
+        :root {
+            --spider-primary: #0a0a0a;
+            --spider-secondary: #1a1a1a;
+            --venom-green: #39ff14;
+            --toxic-purple: #8b00ff;
+            --web-silver: #c0c0c0;
+        }
+        
+        body {
+            background: var(--spider-primary);
+            color: var(--web-silver);
+            overflow-x: hidden;
+        }
+        
+        /* 对称蜘蛛网背景 */
+        .spider-web-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                linear-gradient(0deg, transparent 49%, rgba(57, 255, 20, 0.03) 50%, transparent 51%),
+                linear-gradient(90deg, transparent 49%, rgba(57, 255, 20, 0.03) 50%, transparent 51%),
+                linear-gradient(45deg, transparent 49%, rgba(57, 255, 20, 0.02) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(57, 255, 20, 0.02) 50%, transparent 51%);
+            animation: webPulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes webPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* 对称导航 */
+        .spider-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--venom-green);
+            position: relative;
+        }
+        
+        .spider-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--venom-green) 50%, transparent 100%);
+            animation: venomFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes venomFlow {
+            0%, 100% { width: 80%; opacity: 0.8; }
+            50% { width: 100%; opacity: 1; }
+        }
+        
+        .spider-logo {
+            border: 3px solid var(--venom-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+        
+        .spider-logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+        }
+        
+        .spider-nav-link {
+            color: var(--web-silver);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .spider-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            border-radius: 0.5rem;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+        
+        .spider-nav-link:hover::before {
+            width: 100%;
+        }
+        
+        .spider-nav-link:hover {
+            color: var(--spider-primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Perfectly Centered Hero Section */
+        .spider-hero {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(57, 255, 20, 0.1) 0%, transparent 70%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .spider-hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: url('/images/oraxia-hero.jpg') center/cover;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        
+        .spider-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+        
+        .spider-title {
+            font-size: 5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple), var(--venom-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 0.1em;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .spider-subtitle {
+            font-size: 1.8rem;
+            color: var(--venom-green);
+            margin-bottom: 2rem;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 0.05em;
+        }
+        
+        .spider-description {
+            font-size: 1.3rem;
+            color: var(--web-silver);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Symmetric Button Layout */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .venom-btn {
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            color: var(--spider-primary);
+            padding: 1.2rem 2.5rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .venom-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .venom-btn:hover::before {
+            left: 100%;
+        }
+        
+        .venom-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+        
+        .venom-btn-secondary {
+            background: transparent;
+            color: var(--venom-green);
+            border: 2px solid var(--venom-green);
+        }
+        
+        .venom-btn-secondary:hover {
+            background: var(--venom-green);
+            color: var(--spider-primary);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+        
+        /* Perfectly Symmetric Card Grid */
+        .symmetric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .web-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid var(--venom-green);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .web-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 4s linear infinite;
+            z-index: -1;
+        }
+        
+        .web-card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--spider-secondary);
+            border-radius: 1.5rem;
+            z-index: -1;
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .web-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(57, 255, 20, 0.3);
+        }
+        
+        .web-card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .web-card:hover a {
+            transform: scale(1.02);
+        }
+        
+        .web-icon {
+            font-size: 4rem;
+            color: var(--venom-green);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .web-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--venom-green);
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .web-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        /* Symmetric Statistics */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--venom-green);
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--web-silver);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .spider-title {
+                font-size: 3rem;
+            }
+            
+            .spider-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .spider-description {
+                font-size: 1.1rem;
+            }
+            
+            .symmetric-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+                gap: 2rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .venom-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                min-width: 250px;
+            }
+            
+            .stats-container {
+                gap: 2rem;
+            }
+        }
+        
+        /* Central Divider Decoration */
+        .center-divider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, var(--venom-green) 30%, var(--toxic-purple) 50%, var(--venom-green) 70%, transparent 100%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .horizontal-divider {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--venom-green) 30%, var(--toxic-purple) 50%, var(--venom-green) 70%, transparent 100%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        /* Perfect Symmetric Mobile Menu */
+        .mobile-menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--venom-green);
+            border-radius: 1rem;
+            text-decoration: none;
+            color: var(--web-silver);
+            transition: all 0.3s ease;
+            min-height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mobile-menu-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .mobile-menu-item:hover::before {
+            opacity: 0.1;
+        }
+        
+        .mobile-menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.3);
+            border-color: var(--toxic-purple);
+            color: var(--venom-green);
+        }
+        
+        .mobile-menu-item span {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -82,27 +546,33 @@
       gtag('config', 'G-S40BF413NR');
     </script>
 </head>
-    <body class="font-primary antialiased">
-    <!-- Header Navigation -->
-    <header class="fixed top-0 w-full nav-header z-50">
+
+<body class="font-primary antialiased">
+    <!-- Symmetric Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Spider Queen Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
         <nav class="container mx-auto px-4 py-4">
             <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Warframe Spider Queen" class="w-10 h-10 logo" width="40" height="40">
-                    <span class="text-xl font-bold text-emerald-400">Oraxia.online</span>
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
                 </div>
                 
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="/" class="nav-link">Home</a>
-                    <a href="/abilities" class="nav-link">Abilities</a>
-                    <a href="/builds" class="nav-link">Builds</a>
-                    <a href="/blog" class="nav-link">Blog</a>
-                    <a href="/unlock-guide" class="nav-link">Unlock Guide</a>
-                    <a href="/showcase" class="nav-link">Showcase</a>
-                    <a href="/community" class="nav-link">Community</a>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/blog/" class="spider-nav-link">📚 Blog</a>
+                    <a href="/builds.html" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/unlock-guide.html" class="spider-nav-link">🔓 Unlock</a>
+                    <a href="/showcase.html" class="spider-nav-link">🎥 Showcase</a>
+                    <a href="/community.html" class="spider-nav-link">👥 Community</a>
                 </div>
                 
-                <button id="mobile-menu-toggle" class="md:hidden text-white">
+                <button id="mobile-menu-toggle" class="md:hidden" style="color: var(--venom-green);">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -111,600 +581,342 @@
         </nav>
     </header>
 
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb pt-20">
-        <div class="container mx-auto px-4">
-            <ol class="breadcrumb-list">
-                <li class="breadcrumb-item">Home</li>
-            </ol>
-        </div>
-    </nav>
-
     <!-- Main Content -->
     <main>
-        <!-- Hero Section - 新设计 -->
-        <section class="new-hero">
-            <div class="new-hero-content">
-                <div class="container mx-auto px-4">
-                    <div class="grid lg:grid-cols-2 gap-8 items-center">
-                        <!-- Left Column - Content -->
-                        <div>
-                            <div class="flex items-center mb-6">
-                                <img src="/images/oraxia-logo.jpg" alt="Oraxia Spider Queen" class="w-16 h-16 rounded-xl mr-4 border-2 border-emerald-500">
-                                <div>
-                                    <h1 class="text-4xl font-bold text-white">Oraxia</h1>
-                                    <p class="text-emerald-400 text-lg">蜘蛛女王</p>
-                                </div>
-                            </div>
-                            
-                            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
-                                The Ultimate <span class="text-emerald-400">Warframe Spider Queen</span> Guide
-                            </h2>
-                            
-                            <p class="text-slate-300 text-lg mb-6 leading-relaxed">
-                                Master Oraxia, Warframe's deadly Spider Queen with our comprehensive 2024 guide. 
-                                Discover abilities, optimal builds, unlock methods, and join the community of Spider Queen enthusiasts.
-                            </p>
-                            
-                            <div class="flex flex-col sm:flex-row gap-4">
-                                <a href="/abilities" class="btn-primary">
-                                    🕷️ Explore Abilities
-                                </a>
-                                <a href="/builds" class="btn-secondary">
-                                    🛡️ View Builds
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <!-- Right Column - Stats -->
-                        <div>
-                            <div class="compact-stats">
-                                <div class="compact-stat">
-                                    <div class="compact-stat-number">4</div>
-                                    <div class="compact-stat-label">Unique Abilities</div>
-                                </div>
-                                <div class="compact-stat">
-                                    <div class="compact-stat-number">10+</div>
-                                    <div class="compact-stat-label">Build Configs</div>
-                                </div>
-                                <div class="compact-stat">
-                                    <div class="compact-stat-number">50+</div>
-                                    <div class="compact-stat-label">Community Videos</div>
-                                </div>
-                                <div class="compact-stat">
-                                    <div class="compact-stat-number">1000+</div>
-                                    <div class="compact-stat-label">Active Users</div>
-                                </div>
-                            </div>
-                        </div>
+        <!-- Perfectly Centered Spider Queen Hero Section -->
+        <section class="spider-hero">
+            <div class="spider-hero-content">
+                <h1 class="spider-title">ORAXIA</h1>
+                <p class="spider-subtitle">🕷️ SPIDER QUEEN 🕷️</p>
+                <p class="spider-description">
+                    Enter the dark web world and master the deadly venom power.<br>
+                    Master Oraxia, Warframe's deadly Spider Queen with our comprehensive 2024 guide.<br>
+                    In her domain, enemies have only two choices: submit or die.
+                </p>
+                
+                <!-- Symmetric Buttons -->
+                <div class="button-container">
+                    <a href="/abilities.html" class="venom-btn">
+                        🕷️ Explore Abilities
+                    </a>
+                    <a href="/builds.html" class="venom-btn venom-btn-secondary">
+                        🛡️ View Builds
+                    </a>
+                </div>
+                
+                <!-- Symmetric Statistics -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Deadly Abilities</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Build Configs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Community Videos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Active Users</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Features Section -->
-        <section class="content-section" style="background: var(--bg-primary);">
+        <!-- Perfectly Symmetric Feature Section -->
+        <section class="content-section" style="background: var(--spider-secondary); padding: 6rem 0; position: relative;">
+            <!-- Symmetric Dividers -->
+            <div class="center-divider"></div>
+            <div class="horizontal-divider"></div>
+            
             <div class="container mx-auto px-4">
-                <div class="section-header">
-                    <h2 class="section-title">✨ Oraxia Features</h2>
-                    <p class="section-subtitle">
-                        Everything you need to master Warframe's Spider Queen
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-6" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        🕸️ SPIDER QUEEN ARSENAL
+                    </h2>
+                    <p class="text-2xl" style="color: var(--web-silver);">
+                        Everything you need to master Warframe's deadliest predator
                     </p>
                 </div>
                 
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <span class="feature-icon">🕷️</span>
-                        <h3 class="feature-title">Abilities Guide</h3>
-                        <p class="feature-description">
-                            Master Oraxia's four unique abilities with detailed mechanics, damage calculations, and tactical applications.
-                        </p>
-                        <a href="/abilities" class="feature-link">Explore Abilities</a>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <span class="feature-icon">🛡️</span>
-                        <h3 class="feature-title">Build Configurations</h3>
-                        <p class="feature-description">
-                            From beginner-friendly setups to advanced Steel Path configurations for every mission type.
-                        </p>
-                        <a href="/builds" class="feature-link">View Builds</a>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <span class="feature-icon">🔓</span>
-                        <h3 class="feature-title">Unlock Guide</h3>
-                        <p class="feature-description">
-                            Complete walkthrough for obtaining Oraxia, including quest requirements and material farming.
-                        </p>
-                        <a href="/unlock-guide" class="feature-link">Start Journey</a>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <span class="feature-icon">👥</span>
-                        <h3 class="feature-title">Community Hub</h3>
-                        <p class="feature-description">
-                            Join fellow Spider Queen enthusiasts, share builds, and participate in community events.
-                        </p>
-                        <a href="/community" class="feature-link">Join Community</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Oraxia Overview Section -->
-        <section class="py-20" style="background: var(--bg-primary);">
-            <div class="container">
-                <h2 class="text-4xl font-bold text-center mb-16">
-                    Meet Oraxia: Warframe's Apex Predator
-                </h2>
-                
-                <div class="max-w-4xl mx-auto space-y-8">
-                    <div class="card">
-                        <h3 class="text-2xl font-semibold mb-4 text-emerald-400">🕷️ The Spider Queen</h3>
-                        <p class="text-slate-300 leading-relaxed">
-                            Oraxia represents the pinnacle of Warframe's evolution, combining deadly precision with arachnid grace. 
-                            As the 61st Warframe, Oraxia brings unique mechanics centered around toxin damage, stealth capabilities, 
-                            and summoning loyal Scuttlers to dominate the battlefield. Her Spider Queen design philosophy emphasizes 
-                            tactical positioning and environmental control, making Oraxia a formidable choice for experienced Tenno.
-                        </p>
-                    </div>
-                    
-                    <div class="card">
-                        <h3 class="text-2xl font-semibold mb-4 text-emerald-400">⚡ Unique Mechanics</h3>
-                        <p class="text-slate-300 leading-relaxed">
-                            Unlike traditional Warframes, Oraxia's abilities focus on strategic positioning and environmental control. 
-                            Her passive stealth on wall-latch opens new tactical possibilities, while her toxin-based damage 
-                            scales effectively against high-level enemies in Steel Path missions. Oraxia's unique Spider Queen mechanics 
-                            allow for unprecedented battlefield control and damage output.
-                        </p>
-                    </div>
-                    
-                    <div class="card">
-                        <h3 class="text-2xl font-semibold mb-4 text-emerald-400">🎯 Playstyle Variety</h3>
-                        <p class="text-slate-300 leading-relaxed">
-                            Oraxia excels in multiple roles: summoner builds leverage her Scuttler minions for crowd control, 
-                            DPS builds maximize her toxin burst potential, and tank builds utilize her immunity phases 
-                            for sustained combat. This versatility makes Oraxia valuable across all mission types, from 
-                            endless missions to Archon Hunts and Steel Path content.
-                        </p>
-                    </div>
-                    
-                    <div class="card">
-                        <h3 class="text-2xl font-semibold mb-4 text-emerald-400">🌟 Community Favorite</h3>
-                        <p class="text-slate-300 leading-relaxed">
-                            Since her release, Oraxia has become a community favorite for her unique aesthetic and engaging gameplay. 
-                            Her spider-themed abilities and striking visual design have inspired countless fashion frame builds and 
-                            artistic tributes. The Oraxia community continues to grow, sharing innovative builds and strategies 
-                            that push the Spider Queen's capabilities to new heights.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Abilities Preview Section -->
-        <section class="py-20" style="background: linear-gradient(135deg, var(--web-grey) 0%, var(--venom-black) 100%);">
-            <div class="container mx-auto px-4">
-                <div class="max-w-6xl mx-auto">
-                    <h2 class="text-4xl font-heading font-bold text-center mb-16" style="color: var(--text-primary);">
-                        🕷️ Oraxia's Deadly Arsenal
-                    </h2>
-                    
-                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <div class="card hover:scale-105 transition-transform duration-300">
-                            <div class="text-4xl mb-4 text-center">💋</div>
-                            <h3 class="text-xl font-semibold mb-3 text-center" style="color: var(--text-accent);">Mercy's Kiss</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Leap at enemies with deadly precision. Executes low-health targets while providing sustain through 
-                                health and energy orbs. Perfect for assassination builds.
+                <!-- 2x2 Perfectly Symmetric Grid -->
+                <div class="symmetric-grid">
+                    <!-- Top Left -->
+                    <div class="web-card">
+                        <a href="/abilities.html" style="text-decoration: none; color: inherit;">
+                            <span class="web-icon">🕷️</span>
+                            <h3 class="web-title">Abilities Guide</h3>
+                            <p class="web-description">
+                                Master Oraxia's four deadly abilities with detailed mechanics, damage calculations, and tactical applications for every mission type.
                             </p>
-                        </div>
-                        
-                        <div class="card hover:scale-105 transition-transform duration-300">
-                            <div class="text-4xl mb-4 text-center">🕸️</div>
-                            <h3 class="text-xl font-semibold mb-3 text-center" style="color: var(--text-accent);">Webbed Embrace</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Ensnare enemies in toxic webs that amplify incoming damage. Essential for crowd control 
-                                and setting up devastating combos with teammates.
-                            </p>
-                        </div>
-                        
-                        <div class="card hover:scale-105 transition-transform duration-300">
-                            <div class="text-4xl mb-4 text-center">🕷️</div>
-                            <h3 class="text-xl font-semibold mb-3 text-center" style="color: var(--text-accent);">Widow's Brood</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Summon loyal Scuttlers to fight alongside you. These minions provide consistent damage 
-                                and distraction, scaling with enemy level for endgame viability.
-                            </p>
-                        </div>
-                        
-                        <div class="card hover:scale-105 transition-transform duration-300">
-                            <div class="text-4xl mb-4 text-center">✨</div>
-                            <h3 class="text-xl font-semibold mb-3 text-center" style="color: var(--text-accent);">Silken Stride</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Enter an enhanced state with toxin damage, status immunity, and wall-latch stealth. 
-                                The ultimate survival and mobility tool for challenging content.
-                            </p>
-                        </div>
+                        </a>
                     </div>
                     
-                    <div class="text-center mt-12">
-                        <a href="/abilities" class="btn-venom px-8 py-4 rounded-lg text-decoration-none">
-                            🔍 Learn All Abilities
+                    <!-- Top Right -->
+                    <div class="web-card">
+                        <a href="/builds.html" style="text-decoration: none; color: inherit;">
+                            <span class="web-icon">🛡️</span>
+                            <h3 class="web-title">Build Configurations</h3>
+                            <p class="web-description">
+                                From beginner-friendly setups to advanced Steel Path configurations. Dominate every battlefield with optimized Spider Queen builds.
+                            </p>
+                        </a>
+                    </div>
+                    
+                    <!-- Bottom Left -->
+                    <div class="web-card">
+                        <a href="/unlock-guide.html" style="text-decoration: none; color: inherit;">
+                            <span class="web-icon">🔓</span>
+                            <h3 class="web-title">Unlock Guide</h3>
+                            <p class="web-description">
+                                Complete walkthrough for obtaining Oraxia, including quest requirements, material farming, and optimization tips.
+                            </p>
+                        </a>
+                    </div>
+                    
+                    <!-- Bottom Right -->
+                    <div class="web-card">
+                        <a href="/community.html" style="text-decoration: none; color: inherit;">
+                            <span class="web-icon">👥</span>
+                            <h3 class="web-title">Community Hub</h3>
+                            <p class="web-description">
+                                Join fellow Spider Queen enthusiasts, share builds, participate in events, and showcase your deadliest Oraxia moments.
+                            </p>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Featured Builds Section -->
-        <section class="py-20" style="background: var(--venom-black);">
-            <div class="container mx-auto px-4">
-                <div class="max-w-6xl mx-auto">
-                    <h2 class="text-4xl font-heading font-bold text-center mb-16" style="color: var(--text-primary);">
-                        🛡️ Top Oraxia Builds for 2024
-                    </h2>
-                    
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div class="build-card hover:scale-105 transition-transform duration-300">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-queen);">🕷️ Summoner Queen</h3>
-                            <div class="space-y-3 mb-6">
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Duration</span>
-                                    <span style="color: var(--text-accent);">280%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Efficiency</span>
-                                    <span style="color: var(--text-accent);">175%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Strength</span>
-                                    <span style="color: var(--text-accent);">145%</span>
-                                </div>
-                            </div>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Maximize Scuttler uptime and effectiveness. Perfect for crowd control and passive damage 
-                                in defense missions and Steel Path content.
-                            </p>
-                        </div>
-                        
-                        <div class="build-card hover:scale-105 transition-transform duration-300">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-queen);">💥 Toxin Assassin</h3>
-                            <div class="space-y-3 mb-6">
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Strength</span>
-                                    <span style="color: var(--text-accent);">300%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Efficiency</span>
-                                    <span style="color: var(--text-accent);">130%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Range</span>
-                                    <span style="color: var(--text-accent);">200%</span>
-                                </div>
-                            </div>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                High-damage burst build focused on Mercy's Kiss execution potential. 
-                                Ideal for solo play and assassination missions.
-                            </p>
-                        </div>
-                        
-                        <div class="build-card hover:scale-105 transition-transform duration-300">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-queen);">🛡️ Stealth Tank</h3>
-                            <div class="space-y-3 mb-6">
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Duration</span>
-                                    <span style="color: var(--text-accent);">250%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Efficiency</span>
-                                    <span style="color: var(--text-accent);">160%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span style="color: var(--text-secondary);">Health</span>
-                                    <span style="color: var(--text-accent);">1500+</span>
-                                </div>
-                            </div>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                Balanced survivability build utilizing Silken Stride's immunity phases. 
-                                Perfect for endurance runs and challenging content.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="text-center mt-12">
-                        <a href="/builds" class="btn-venom px-8 py-4 rounded-lg text-decoration-none">
-                            🔧 View All Builds
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Oraxia Mastery Guide Section -->
-        <section class="py-20" style="background: var(--web-grey);">
-            <div class="container mx-auto px-4">
-                <div class="max-w-6xl mx-auto">
-                    <h2 class="text-4xl font-heading font-bold text-center mb-16" style="color: var(--text-primary);">
-                        🎓 Complete Oraxia Mastery Guide
-                    </h2>
-                    
-                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">📚 Oraxia Beginner Guide</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                New to Oraxia? Start here with our comprehensive beginner's guide. Learn the basics of Oraxia's abilities, 
-                                understand her core mechanics, and discover the best starting builds for new Spider Queen players.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Basic Oraxia ability explanations</li>
-                                <li>• Starter build recommendations</li>
-                                <li>• Essential mod priorities</li>
-                                <li>• Mission type suitability</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">⚔️ Advanced Oraxia Strategies</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Master advanced Oraxia techniques with our in-depth strategy guide. Learn ability synergies, 
-                                advanced positioning tactics, and how to maximize your Spider Queen's potential in endgame content.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Ability combo techniques</li>
-                                <li>• Steel Path optimization</li>
-                                <li>• Team synergy strategies</li>
-                                <li>• Endgame build variations</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">🔬 Oraxia Damage Analysis</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Understand Oraxia's damage mechanics with our detailed analysis. Learn how toxin damage scales, 
-                                optimal mod combinations, and damage calculations for different enemy types and levels.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Toxin damage scaling formulas</li>
-                                <li>• Mod efficiency calculations</li>
-                                <li>• Enemy type effectiveness</li>
-                                <li>• DPS optimization tips</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">🎯 Mission-Specific Builds</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Optimize your Oraxia builds for specific mission types. From defense missions to spy runs, 
-                                learn which Oraxia configurations work best for each scenario and why.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Defense mission builds</li>
-                                <li>• Survival optimization</li>
-                                <li>• Spy mission stealth builds</li>
-                                <li>• Boss fight configurations</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">🛡️ Oraxia Survivability</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Master Oraxia's survivability mechanics and learn how to stay alive in the most challenging content. 
-                                Understand immunity phases, stealth mechanics, and defensive positioning strategies.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Immunity phase timing</li>
-                                <li>• Stealth positioning tactics</li>
-                                <li>• Health/shield optimization</li>
-                                <li>• Damage mitigation strategies</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">🏅 Oraxia Fashion Frame</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Showcase your Spider Queen in style with our fashion frame guide. Discover the best color schemes, 
-                                attachments, and cosmetics that complement Oraxia's arachnid aesthetic.
-                            </p>
-                            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-                                <li>• Spider Queen color palettes</li>
-                                <li>• Recommended attachments</li>
-                                <li>• Syandana combinations</li>
-                                <li>• Community showcases</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Oraxia FAQ Section -->
-        <section class="py-20" style="background: var(--venom-black);">
-            <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto">
-                    <h2 class="text-4xl font-heading font-bold text-center mb-16" style="color: var(--text-primary);">
-                        ❓ Frequently Asked Questions About Oraxia
-                    </h2>
-                    
-                    <div class="space-y-6">
-                        <div class="card">
-                            <h3 class="text-xl font-semibold mb-3" style="color: var(--text-accent);">How do I unlock Oraxia in Warframe?</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6;">
-                                Oraxia can be unlocked through the Isleweaver quest line. Complete the prerequisite missions, 
-                                gather the required resources, and defeat the Spider Queen boss to obtain Oraxia's blueprint. 
-                                Our detailed unlock guide provides step-by-step instructions for acquiring all necessary components.
-                            </p>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-xl font-semibold mb-3" style="color: var(--text-accent);">What are the best Oraxia builds for beginners?</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6;">
-                                For beginners, we recommend starting with a balanced Oraxia build focusing on duration and efficiency. 
-                                This allows you to maintain your abilities while learning the Spider Queen's mechanics. Our beginner 
-                                build guide includes affordable mod combinations that don't require rare or expensive mods.
-                            </p>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-xl font-semibold mb-3" style="color: var(--text-accent);">Is Oraxia good for Steel Path content?</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6;">
-                                Yes, Oraxia excels in Steel Path content due to her scaling toxin damage and immunity phases. 
-                                Her abilities become more effective against high-level enemies, making her one of the top choices 
-                                for Steel Path missions. Our Steel Path build guide covers optimal configurations for this challenging content.
-                            </p>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-xl font-semibold mb-3" style="color: var(--text-accent);">How do Oraxia's Scuttlers work?</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6;">
-                                Oraxia's Scuttlers are AI-controlled minions that scale with enemy level and your ability strength. 
-                                They provide consistent damage output and serve as distractions for enemies. Duration mods increase 
-                                their lifespan, while strength mods improve their damage output and survivability.
-                            </p>
-                        </div>
-                        
-                        <div class="card">
-                            <h3 class="text-xl font-semibold mb-3" style="color: var(--text-accent);">What makes Oraxia different from other Warframes?</h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6;">
-                                Oraxia's unique Spider Queen mechanics set her apart from other Warframes. Her wall-latch stealth passive, 
-                                scaling toxin damage, and minion summoning abilities create a distinct playstyle focused on tactical 
-                                positioning and environmental control. No other Warframe offers this specific combination of abilities.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Community Section -->
-        <section class="py-20" style="background: linear-gradient(135deg, var(--web-grey) 0%, var(--venom-black) 100%);">
+        <!-- Perfect Symmetric Updates Section -->
+        <section class="py-16" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.05), rgba(139, 0, 255, 0.05)); position: relative;">
+            <!-- Center Point Focus -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-gradient-to-r from-green-400 to-purple-500 rounded-full opacity-30"></div>
+            
             <div class="container mx-auto px-4">
                 <div class="max-w-4xl mx-auto text-center">
-                    <h2 class="text-4xl font-heading font-bold mb-8" style="color: var(--text-primary);">
-                        🌟 Join the Oraxia Community
+                    <h2 class="text-4xl font-bold mb-12" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        🕸️ LATEST SPIDER QUEEN UPDATES
                     </h2>
-                    <p class="text-xl mb-12" style="color: var(--text-secondary);">
-                        Connect with fellow Spider Queen enthusiasts, share Oraxia builds, and stay updated with the latest 
-                        Oraxia content, strategies, and community events. Our growing Oraxia community welcomes players of all skill levels.
-                    </p>
                     
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="card text-center">
-                            <div class="text-5xl mb-4">📺</div>
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">Oraxia Video Guides</h3>
-                            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                                Watch comprehensive Oraxia video tutorials covering abilities, builds, and advanced Spider Queen techniques. 
-                                Our video library includes beginner guides, advanced strategies, and build showcases.
-                            </p>
-                            <a href="/showcase" class="btn-venom px-6 py-3 rounded-lg text-decoration-none">
-                                Watch Oraxia Videos
-                            </a>
+                    <!-- Perfect 2x2 Symmetric Grid -->
+                    <div class="grid grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
+                        <!-- Top Left -->
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30 transition-all hover:transform hover:scale-105 text-center">
+                            <div class="text-4xl mb-4">⚡</div>
+                            <h3 class="text-lg font-bold text-green-400 mb-3">Ability Rework</h3>
+                            <p class="text-sm text-gray-300">Mercy's Kiss chains to 3 enemies</p>
                         </div>
                         
-                        <div class="card text-center">
-                            <div class="text-5xl mb-4">👥</div>
-                            <h3 class="text-2xl font-semibold mb-4" style="color: var(--text-accent);">Oraxia Community Hub</h3>
-                            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                                Join Oraxia discussions, share Spider Queen screenshots, and collaborate with other Oraxia players. 
-                                Get help with builds, share strategies, and participate in community events.
-                            </p>
-                            <a href="/community" class="btn-venom px-6 py-3 rounded-lg text-decoration-none">
-                                Join Oraxia Community
-                            </a>
+                        <!-- Top Right -->
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30 transition-all hover:transform hover:scale-105 text-center">
+                            <div class="text-4xl mb-4">🛡️</div>
+                            <h3 class="text-lg font-bold text-green-400 mb-3">New Builds</h3>
+                            <p class="text-sm text-gray-300">5 optimized Steel Path builds</p>
                         </div>
+                        
+                        <!-- Bottom Left -->
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30 transition-all hover:transform hover:scale-105 text-center">
+                            <div class="text-4xl mb-4">👥</div>
+                            <h3 class="text-lg font-bold text-green-400 mb-3">Community Event</h3>
+                            <p class="text-sm text-gray-300">Weekly Spider tournaments</p>
+                        </div>
+                        
+                        <!-- Bottom Right -->
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30 transition-all hover:transform hover:scale-105 text-center">
+                            <div class="text-4xl mb-4">📚</div>
+                            <h3 class="text-lg font-bold text-green-400 mb-3">New Guides</h3>
+                            <p class="text-sm text-gray-300">Advanced strategy guides</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perfect Symmetric Call-to-Action Section -->
+        <section class="spider-hero" style="min-height: 70vh; position: relative;">
+            <!-- Perfect Center Point -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-gradient-to-r from-green-400 to-purple-500 rounded-full opacity-20 animate-pulse"></div>
+            
+            <!-- Symmetric Decorative Elements -->
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-green-400 rounded-full opacity-30"></div>
+            <div class="absolute top-1/4 right-1/4 w-2 h-2 bg-green-400 rounded-full opacity-30"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-2 h-2 bg-purple-500 rounded-full opacity-30"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-purple-500 rounded-full opacity-30"></div>
+            
+            <div class="spider-hero-content">
+                <h2 class="text-4xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace; text-align: center;">
+                    🕸️ JOIN THE SPIDER QUEEN'S DOMAIN
+                </h2>
+                <p class="text-xl mb-12" style="color: var(--web-silver); text-align: center; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Enter the web and become part of the deadliest community in Warframe
+                </p>
+                
+                <!-- Perfect Symmetric Button Layout -->
+                <div class="flex justify-center items-center gap-8 mb-12">
+                    <a href="/community.html" class="venom-btn" style="min-width: 200px;">
+                        👥 Join Community
+                    </a>
+                    <a href="/showcase.html" class="venom-btn venom-btn-secondary" style="min-width: 200px;">
+                        🎥 Watch Videos
+                    </a>
+                </div>
+                
+                <!-- Symmetric Footer Stats -->
+                <div class="grid grid-cols-2 gap-12 max-w-2xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-400 mb-2">25K+</div>
+                        <div class="text-sm text-gray-400">Community Members</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-400 mb-2">500+</div>
+                        <div class="text-sm text-gray-400">Video Guides</div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <!-- Brand Section -->
-            <div class="text-center mb-8">
-                <div class="flex items-center justify-center mb-4">
-                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Warframe Spider Queen" class="w-12 h-12 logo mr-3" width="48" height="48">
-                    <span class="text-2xl font-bold text-emerald-400">Oraxia.online</span>
+    <!-- Perfect Symmetric Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden">
+        <!-- Perfect Center Container -->
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="relative max-w-md w-full mx-4">
+                <!-- Symmetric Close Button -->
+                <button id="mobile-menu-close" class="absolute -top-16 left-1/2 transform -translate-x-1/2 text-white hover:text-green-400 transition-colors">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                <!-- Perfect Symmetric Menu Grid -->
+                <div class="grid grid-cols-2 gap-4 p-8 bg-black/50 rounded-2xl border border-green-400/30">
+                    <!-- Top Row -->
+                    <a href="/" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">🏠</span>
+                        <span class="text-sm">Home</span>
+                    </a>
+                    <a href="/abilities.html" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">🕷️</span>
+                        <span class="text-sm">Abilities</span>
+                    </a>
+                    
+                    <!-- Middle Row -->
+                    <a href="/builds.html" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">🛡️</span>
+                        <span class="text-sm">Builds</span>
+                    </a>
+                    <a href="/unlock-guide.html" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">🔓</span>
+                        <span class="text-sm">Unlock</span>
+                    </a>
+                    
+                    <!-- Bottom Row -->
+                    <a href="/showcase.html" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">🎥</span>
+                        <span class="text-sm">Showcase</span>
+                    </a>
+                    <a href="/community.html" class="mobile-menu-item">
+                        <span class="text-2xl mb-2">👥</span>
+                        <span class="text-sm">Community</span>
+                    </a>
                 </div>
-                <p class="text-sm max-w-md mx-auto text-slate-400">
-                    Your ultimate resource for mastering Oraxia, Warframe's deadly Spider Queen.
+            </div>
+        </div>
+    </div>
+
+    <!-- Perfect Symmetric Footer -->
+    <footer style="background: var(--spider-secondary); border-top: 2px solid var(--venom-green); position: relative;">
+        <!-- Symmetric Top Border Animation -->
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-4/5 h-0.5 bg-gradient-to-r from-transparent via-green-400 to-transparent animate-pulse"></div>
+        
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <!-- Centered Logo -->
+                <div class="flex justify-center items-center mb-6">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia" class="w-16 h-16 rounded-full border-2 border-green-400 shadow-lg shadow-green-400/30">
+                </div>
+                
+                <!-- Symmetric Navigation Links -->
+                <div class="flex justify-center items-center gap-8 mb-6 flex-wrap">
+                    <a href="/" class="text-gray-400 hover:text-green-400 transition-colors">Home</a>
+                    <a href="/abilities.html" class="text-gray-400 hover:text-green-400 transition-colors">Abilities</a>
+                    <a href="/builds.html" class="text-gray-400 hover:text-green-400 transition-colors">Builds</a>
+                    <a href="/blog/" class="text-gray-400 hover:text-green-400 transition-colors">Blog</a>
+                    <a href="/community.html" class="text-gray-400 hover:text-green-400 transition-colors">Community</a>
+                </div>
+                
+                <!-- Symmetric Decorative Line -->
+                <div class="flex justify-center items-center mb-6">
+                    <div class="w-16 h-0.5 bg-green-400"></div>
+                    <div class="w-4 h-4 mx-4 bg-gradient-to-r from-green-400 to-purple-500 rounded-full"></div>
+                    <div class="w-16 h-0.5 bg-purple-500"></div>
+                </div>
+                
+                <!-- Copyright -->
+                <p class="text-gray-500 text-sm">
+                    © 2024 Oraxia.online • Spider Queen Mastery Hub • All Rights Reserved
                 </p>
-            </div>
-            
-            <!-- Grid Layout -->
-            <div class="footer-grid">
-                <div class="footer-card">
-                    <div class="footer-icon">🕷️</div>
-                    <a href="/abilities.html" class="footer-link">Abilities</a>
-                </div>
                 
-                <div class="footer-card">
-                    <div class="footer-icon">🛡️</div>
-                    <a href="/builds" class="footer-link">Builds</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">📚</div>
-                    <a href="/blog" class="footer-link">Blog</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">🔓</div>
-                    <a href="/unlock-guide" class="footer-link">Unlock Guide</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">🎬</div>
-                    <a href="/showcase" class="footer-link">Showcase</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">💬</div>
-                    <a href="https://discord.gg/warframe" target="_blank" rel="noopener noreferrer" class="footer-link">Discord</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">📱</div>
-                    <a href="https://reddit.com/r/warframe" target="_blank" rel="noopener noreferrer" class="footer-link">Reddit</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">📺</div>
-                    <a href="https://youtube.com/@playwarframe" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">🐦</div>
-                    <a href="https://twitter.com/playwarframe" target="_blank" rel="noopener noreferrer" class="footer-link">Twitter</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">🔒</div>
-                    <a href="/privacy" class="footer-link">Privacy</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">📋</div>
-                    <a href="/terms" class="footer-link">Terms</a>
-                </div>
-                
-                <div class="footer-card">
-                    <div class="footer-icon">🇨🇳</div>
-                    <a href="/zh/index.html" class="footer-link">中文</a>
-                </div>
-            </div>
-            
-            <!-- Copyright -->
-            <div class="text-center text-xs pt-6 border-t border-slate-600 text-slate-500">
-                <p>&copy; 2024 Oraxia.online. All rights reserved. Warframe and the Warframe logo are trademarks of Digital Extremes Ltd.</p>
+                <!-- Perfect Bottom Decorative Elements -->
+                <div class="absolute bottom-2 left-1/4 w-1 h-1 bg-green-400 rounded-full opacity-50"></div>
+                <div class="absolute bottom-2 right-1/4 w-1 h-1 bg-purple-500 rounded-full opacity-50"></div>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script type="module" src="/src/main.js"></script>
+    <script>
+        // Perfect Symmetric Mobile Menu
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Symmetric Mouse Interaction Effect
+        document.addEventListener('mousemove', (e) => {
+            const webBg = document.querySelector('.spider-web-bg');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            // Create symmetric mouse effect
+            const centerX = 0.5;
+            const centerY = 0.5;
+            const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+            
+            webBg.style.background = `
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, ${0.1 + distanceFromCenter * 0.1}) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                linear-gradient(0deg, transparent 49%, rgba(57, 255, 20, 0.03) 50%, transparent 51%),
+                linear-gradient(90deg, transparent 49%, rgba(57, 255, 20, 0.03) 50%, transparent 51%),
+                linear-gradient(45deg, transparent 49%, rgba(57, 255, 20, 0.02) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(57, 255, 20, 0.02) 50%, transparent 51%)
+            `;
+        });
+    </script>
 </body>
 </html> 

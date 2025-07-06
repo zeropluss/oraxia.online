@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Community - Spider Queen Hub | Single Page</title>
+    <meta name="description" content="Join the ultimate Oraxia community in one comprehensive single page. Discord, Reddit, build sharing, and events for Warframe's Spider Queen.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.7">
+    
+    <style>
+        /* Perfect Symmetric Community Layout */
+        .community-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .community-card {
+            background: rgba(26, 26, 26, 0.95);
+            border: 2px solid var(--venom-green);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .community-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 8s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(57, 255, 20, 0.3);
+            border-color: var(--toxic-purple);
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .platform-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--venom-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 6s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .platform-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(57, 255, 20, 0.2);
+            border-color: var(--toxic-purple);
+        }
+        
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .platform-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .platform-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--venom-green);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--toxic-purple);
+        }
+        
+        .join-btn {
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            color: var(--spider-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Perfect Center Navigation */
+        .center-nav {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.3);
+            border: 2px solid var(--venom-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: var(--venom-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+        }
+        
+        .nav-dot:hover {
+            transform: scale(1.2);
+            background: var(--toxic-purple);
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased" style="background: var(--spider-primary); color: var(--web-silver);">
+    <!-- Symmetric Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Fixed Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities-single-page.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/builds-single-page.html" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/community-single-page.html" class="spider-nav-link" style="color: var(--venom-green);">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Perfect Center Navigation -->
+    <div class="center-nav">
+        <div class="nav-dot active" data-section="hero"></div>
+        <div class="nav-dot" data-section="platforms"></div>
+        <div class="nav-dot" data-section="events"></div>
+        <div class="nav-dot" data-section="showcase"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="community-hero">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-6xl font-bold mb-6" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    👥 SPIDER QUEEN COMMUNITY
+                </h1>
+                <p class="text-2xl mb-8" style="color: var(--web-silver);">
+                    Join the Ultimate Oraxia Hub
+                </p>
+                <p class="text-lg mb-12 max-w-4xl mx-auto" style="color: var(--web-silver); opacity: 0.8;">
+                    Connect with fellow Spider Queen enthusiasts across Discord, Reddit, and YouTube. 
+                    Share builds, participate in events, and showcase your deadliest Oraxia moments.
+                </p>
+                
+                <!-- Community Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-12">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">25K+</div>
+                        <div class="text-sm text-gray-400">Discord Members</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-400 mb-2">15K+</div>
+                        <div class="text-sm text-gray-400">Reddit Subscribers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">500+</div>
+                        <div class="text-sm text-gray-400">YouTube Videos</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-400 mb-2">100+</div>
+                        <div class="text-sm text-gray-400">Weekly Events</div>
+                    </div>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="animate-bounce">
+                    <svg class="w-6 h-6 mx-auto" style="color: var(--venom-green);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platforms Section -->
+        <section id="platforms" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ COMMUNITY PLATFORMS
+                </h2>
+                
+                <div class="platform-grid">
+                    <!-- Discord -->
+                    <div class="platform-card">
+                        <div class="platform-icon">💬</div>
+                        <h3 class="platform-name">Discord Server</h3>
+                        <p class="platform-description">
+                            Real-time chat, build discussions, and voice channels for coordinated gameplay. 
+                            Join our active community for instant help and tips.
+                        </p>
+                        <div class="platform-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">25K+</div>
+                                <div class="stat-label">Members</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Active</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Channels</div>
+                            </div>
+                        </div>
+                        <a href="https://discord.gg/oraxia" class="join-btn">Join Discord</a>
+                    </div>
+
+                    <!-- Reddit -->
+                    <div class="platform-card">
+                        <div class="platform-icon">🔴</div>
+                        <h3 class="platform-name">Reddit Community</h3>
+                        <p class="platform-description">
+                            In-depth discussions, build showcases, and community-driven content. 
+                            Share your strategies and learn from experienced players.
+                        </p>
+                        <div class="platform-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">15K+</div>
+                                <div class="stat-label">Subscribers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">100+</div>
+                                <div class="stat-label">Daily Posts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">5K+</div>
+                                <div class="stat-label">Builds Shared</div>
+                            </div>
+                        </div>
+                        <a href="https://reddit.com/r/oraxia" class="join-btn">Join Reddit</a>
+                    </div>
+
+                    <!-- YouTube -->
+                    <div class="platform-card">
+                        <div class="platform-icon">📺</div>
+                        <h3 class="platform-name">YouTube Channel</h3>
+                        <p class="platform-description">
+                            Comprehensive video guides, build tutorials, and gameplay showcases. 
+                            Visual learning for mastering the Spider Queen.
+                        </p>
+                        <div class="platform-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Videos</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">2M+</div>
+                                <div class="stat-label">Views</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">Weekly</div>
+                                <div class="stat-label">Uploads</div>
+                            </div>
+                        </div>
+                        <a href="https://youtube.com/oraxia" class="join-btn">Subscribe</a>
+                    </div>
+
+                    <!-- Twitter -->
+                    <div class="platform-card">
+                        <div class="platform-icon">🐦</div>
+                        <h3 class="platform-name">Twitter Updates</h3>
+                        <p class="platform-description">
+                            Latest news, quick tips, and community highlights. 
+                            Stay updated with the newest Oraxia developments.
+                        </p>
+                        <div class="platform-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">10K+</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">Daily</div>
+                                <div class="stat-label">Updates</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">1K+</div>
+                                <div class="stat-label">Tips Shared</div>
+                            </div>
+                        </div>
+                        <a href="https://twitter.com/oraxia" class="join-btn">Follow</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.05), rgba(139, 0, 255, 0.05));">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🎉 COMMUNITY EVENTS
+                </h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="community-card">
+                        <div class="text-6xl mb-6">🏆</div>
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                            Weekly Spider Queen Tournament
+                        </h3>
+                        <p class="text-lg mb-8" style="color: var(--web-silver);">
+                            Compete with other Oraxia players in various challenges. Show off your skills 
+                            and win exclusive rewards and recognition.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-black/30 p-6 rounded-lg border border-green-400/30">
+                                <div class="text-2xl mb-2">⚔️</div>
+                                <h4 class="font-bold text-green-400 mb-2">Combat Challenges</h4>
+                                <p class="text-sm text-gray-300">Speed runs, survival modes, and DPS tests</p>
+                            </div>
+                            <div class="bg-black/30 p-6 rounded-lg border border-purple-500/30">
+                                <div class="text-2xl mb-2">🛡️</div>
+                                <h4 class="font-bold text-purple-400 mb-2">Build Contests</h4>
+                                <p class="text-sm text-gray-300">Creative builds and optimization challenges</p>
+                            </div>
+                            <div class="bg-black/30 p-6 rounded-lg border border-green-400/30">
+                                <div class="text-2xl mb-2">🎨</div>
+                                <h4 class="font-bold text-green-400 mb-2">Fashion Shows</h4>
+                                <p class="text-sm text-gray-300">Best Oraxia fashion and customization</p>
+                            </div>
+                        </div>
+                        
+                        <a href="https://discord.gg/oraxia" class="join-btn">Join Tournament</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Section -->
+        <section id="showcase" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🎥 COMMUNITY SHOWCASE
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <div class="community-card">
+                        <div class="text-4xl mb-4">🎬</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">Featured Videos</h3>
+                        <p class="mb-6" style="color: var(--web-silver);">
+                            Watch the best community-created content featuring incredible Oraxia gameplay, 
+                            creative builds, and epic moments.
+                        </p>
+                        <div class="space-y-4 mb-6">
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <div class="font-bold text-green-400">"Steel Path Solo with Oraxia"</div>
+                                <div class="text-sm text-gray-400">by SpiderMaster_2024 • 1.2M views</div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-purple-500/30">
+                                <div class="font-bold text-purple-400">"Ultimate Oraxia Build Guide"</div>
+                                <div class="text-sm text-gray-400">by VenomQueen • 800K views</div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <div class="font-bold text-green-400">"Oraxia Fashion Frame"</div>
+                                <div class="text-sm text-gray-400">by StyleSpider • 500K views</div>
+                            </div>
+                        </div>
+                        <a href="https://youtube.com/oraxia" class="join-btn">Watch All</a>
+                    </div>
+
+                    <div class="community-card">
+                        <div class="text-4xl mb-4">📸</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">Screenshot Gallery</h3>
+                        <p class="mb-6" style="color: var(--web-silver);">
+                            Stunning screenshots from the community showcasing Oraxia's beauty, 
+                            epic moments, and creative compositions.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30 aspect-square flex items-center justify-center">
+                                <div class="text-2xl">🕷️</div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-purple-500/30 aspect-square flex items-center justify-center">
+                                <div class="text-2xl">🕸️</div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30 aspect-square flex items-center justify-center">
+                                <div class="text-2xl">👑</div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-purple-500/30 aspect-square flex items-center justify-center">
+                                <div class="text-2xl">⚡</div>
+                            </div>
+                        </div>
+                        <a href="https://reddit.com/r/oraxia" class="join-btn">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(139, 0, 255, 0.1));">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ JOIN THE SPIDER QUEEN'S WEB
+                </h2>
+                <p class="text-xl mb-12" style="color: var(--web-silver);">
+                    Ready to become part of the ultimate Oraxia community?
+                </p>
+                <div class="flex justify-center gap-8">
+                    <a href="https://discord.gg/oraxia" class="venom-btn">
+                        💬 Join Discord
+                    </a>
+                    <a href="/builds-single-page.html" class="venom-btn venom-btn-secondary">
+                        🛡️ Share Builds
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        // Smooth scrolling navigation
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const section = dot.dataset.section;
+                document.getElementById(section).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Update active navigation dot on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'platforms', 'events', 'showcase'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const dot = document.querySelector(`[data-section="${section}"]`);
+                
+                if (element && dot && element.offsetTop <= scrollPos && element.offsetTop + element.offsetHeight > scrollPos) {
+                    document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

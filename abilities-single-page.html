@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Abilities - Complete Spider Queen Skills Guide | Single Page</title>
+    <meta name="description" content="Master all 4 Oraxia abilities in one comprehensive single page. Complete guide with mechanics, synergies, and strategies for Warframe's Spider Queen.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.7">
+    
+    <style>
+        /* Perfect Symmetric Single Page Layout */
+        .abilities-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 25% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 75%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .ability-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .ability-card {
+            background: rgba(26, 26, 26, 0.95);
+            border: 2px solid var(--venom-green);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .ability-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--venom-green), transparent);
+            animation: webRotate 8s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .ability-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(57, 255, 20, 0.3);
+            border-color: var(--toxic-purple);
+        }
+        
+        .ability-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ability-name {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ability-description {
+            color: var(--web-silver);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ability-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            background: rgba(57, 255, 20, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--venom-green);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--toxic-purple);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--venom-green);
+        }
+        
+        .synergy-list {
+            list-style: none;
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .synergy-list li {
+            background: rgba(139, 0, 255, 0.1);
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--toxic-purple);
+            color: var(--web-silver);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes webRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Perfect Center Navigation */
+        .center-nav {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.3);
+            border: 2px solid var(--venom-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: var(--venom-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+        }
+        
+        .nav-dot:hover {
+            transform: scale(1.2);
+            background: var(--toxic-purple);
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased" style="background: var(--spider-primary); color: var(--web-silver);">
+    <!-- Symmetric Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Fixed Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities-single-page.html" class="spider-nav-link" style="color: var(--venom-green);">🕷️ Abilities</a>
+                    <a href="/builds-single-page.html" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/community-single-page.html" class="spider-nav-link">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Perfect Center Navigation -->
+    <div class="center-nav">
+        <div class="nav-dot active" data-section="hero"></div>
+        <div class="nav-dot" data-section="abilities"></div>
+        <div class="nav-dot" data-section="synergies"></div>
+        <div class="nav-dot" data-section="strategies"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="abilities-hero">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-6xl font-bold mb-6" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕷️ ORAXIA ABILITIES
+                </h1>
+                <p class="text-2xl mb-8" style="color: var(--web-silver);">
+                    Master the Spider Queen's Deadly Arsenal
+                </p>
+                <p class="text-lg mb-12 max-w-4xl mx-auto" style="color: var(--web-silver); opacity: 0.8;">
+                    Complete single-page guide to all four Oraxia abilities with detailed mechanics, 
+                    damage calculations, synergies, and strategic applications for every mission type.
+                </p>
+                
+                <!-- Scroll Indicator -->
+                <div class="animate-bounce">
+                    <svg class="w-6 h-6 mx-auto" style="color: var(--venom-green);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abilities Grid Section -->
+        <section id="abilities" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ FOUR DEADLY ABILITIES
+                </h2>
+                
+                <div class="ability-grid">
+                    <!-- Ability 1: Widow's Bite -->
+                    <div class="ability-card">
+                        <div class="ability-icon">🦷</div>
+                        <h3 class="ability-name">Widow's Bite</h3>
+                        <p class="ability-description">
+                            Inject enemies with lethal venom that spreads on death, creating chain reactions 
+                            of toxic damage that scales with enemy level.
+                        </p>
+                        <div class="ability-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Base Damage</div>
+                                <div class="stat-value">800</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Spread Range</div>
+                                <div class="stat-value">15m</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">12s</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Energy Cost</div>
+                                <div class="stat-value">25</div>
+                            </div>
+                        </div>
+                        <ul class="synergy-list">
+                            <li>🔥 Combines with Silk Lash for instant kills</li>
+                            <li>⚡ Spreads through Web Cocoon victims</li>
+                            <li>🕷️ Enhanced by Brood Mother spawns</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ability 2: Silk Lash -->
+                    <div class="ability-card">
+                        <div class="ability-icon">🕸️</div>
+                        <h3 class="ability-name">Silk Lash</h3>
+                        <p class="ability-description">
+                            Whip enemies with razor-sharp silk threads, dealing slash damage and pulling 
+                            them into execution range for devastating follow-up attacks.
+                        </p>
+                        <div class="ability-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Base Damage</div>
+                                <div class="stat-value">1200</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Pull Range</div>
+                                <div class="stat-value">20m</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Slash Proc</div>
+                                <div class="stat-value">100%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Energy Cost</div>
+                                <div class="stat-value">50</div>
+                            </div>
+                        </div>
+                        <ul class="synergy-list">
+                            <li>🦷 Triggers Widow's Bite instantly</li>
+                            <li>🕷️ Pulls enemies into Web Cocoon</li>
+                            <li>⚡ Chains between multiple targets</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ability 3: Web Cocoon -->
+                    <div class="ability-card">
+                        <div class="ability-icon">🕸️</div>
+                        <h3 class="ability-name">Web Cocoon</h3>
+                        <p class="ability-description">
+                            Trap enemies in impenetrable silk cocoons, immobilizing them completely while 
+                            dealing continuous damage over time.
+                        </p>
+                        <div class="ability-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Immobilize Time</div>
+                                <div class="stat-value">8s</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">DoT per Second</div>
+                                <div class="stat-value">400</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Max Targets</div>
+                                <div class="stat-value">12</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Energy Cost</div>
+                                <div class="stat-value">75</div>
+                            </div>
+                        </div>
+                        <ul class="synergy-list">
+                            <li>🦷 Amplifies Widow's Bite spread</li>
+                            <li>🕷️ Perfect setup for Silk Lash</li>
+                            <li>👑 Brood Mother spawns guard cocoons</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ability 4: Brood Mother -->
+                    <div class="ability-card">
+                        <div class="ability-icon">👑</div>
+                        <h3 class="ability-name">Brood Mother</h3>
+                        <p class="ability-description">
+                            Transform into the ultimate Spider Queen, spawning deadly offspring while 
+                            gaining massive damage resistance and enhanced abilities.
+                        </p>
+                        <div class="ability-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Duration</div>
+                                <div class="stat-value">30s</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Damage Resist</div>
+                                <div class="stat-value">90%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Spider Spawns</div>
+                                <div class="stat-value">8</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Energy Cost</div>
+                                <div class="stat-value">100</div>
+                            </div>
+                        </div>
+                        <ul class="synergy-list">
+                            <li>🦷 All abilities cost 50% less energy</li>
+                            <li>🕸️ Silk Lash chains to all enemies</li>
+                            <li>🕷️ Web Cocoon lasts twice as long</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Synergies Section -->
+        <section id="synergies" class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.05), rgba(139, 0, 255, 0.05));">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🔗 DEADLY SYNERGIES
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-black/30 p-8 rounded-2xl border border-green-400/30">
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--venom-green);">🕷️ Spider Queen Combo</h3>
+                        <p class="mb-4" style="color: var(--web-silver);">
+                            <strong>Web Cocoon → Silk Lash → Widow's Bite</strong>
+                        </p>
+                        <p style="color: var(--web-silver); opacity: 0.8;">
+                            Immobilize groups with Web Cocoon, pull them together with Silk Lash, 
+                            then inject Widow's Bite for massive chain reactions.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 p-8 rounded-2xl border border-purple-500/30">
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--toxic-purple);">👑 Brood Mother Dominance</h3>
+                        <p class="mb-4" style="color: var(--web-silver);">
+                            <strong>Brood Mother → All Abilities</strong>
+                        </p>
+                        <p style="color: var(--web-silver); opacity: 0.8;">
+                            Activate Brood Mother first to reduce all ability costs by 50% and 
+                            enhance their effects for maximum devastation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategies Section -->
+        <section id="strategies" class="py-20" style="background: var(--spider-secondary);">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    ⚔️ TACTICAL STRATEGIES
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">🏃</div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--venom-green);">Speed Clear</h3>
+                        <p style="color: var(--web-silver);">
+                            Use Silk Lash to quickly traverse levels and group enemies, 
+                            then Web Cocoon + Widow's Bite for instant room clearing.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">🛡️</div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--venom-green);">Survival</h3>
+                        <p style="color: var(--web-silver);">
+                            Activate Brood Mother for 90% damage resistance, 
+                            then use Web Cocoon to control enemy positioning.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">💀</div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--venom-green);">Boss Killing</h3>
+                        <p style="color: var(--web-silver);">
+                            Focus on Widow's Bite stacking with Silk Lash chains 
+                            for maximum single-target damage output.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(139, 0, 255, 0.1));">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ MASTER THE SPIDER QUEEN
+                </h2>
+                <p class="text-xl mb-12" style="color: var(--web-silver);">
+                    Ready to dominate with Oraxia's deadly abilities?
+                </p>
+                <div class="flex justify-center gap-8">
+                    <a href="/builds-single-page.html" class="venom-btn">
+                        🛡️ View Builds
+                    </a>
+                    <a href="/community-single-page.html" class="venom-btn venom-btn-secondary">
+                        👥 Join Community
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        // Smooth scrolling navigation
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const section = dot.dataset.section;
+                document.getElementById(section).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Update active navigation dot on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'abilities', 'synergies', 'strategies'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const dot = document.querySelector(`[data-section="${section}"]`);
+                
+                if (element.offsetTop <= scrollPos && element.offsetTop + element.offsetHeight > scrollPos) {
+                    document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

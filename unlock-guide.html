@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Unlock Oraxia - Spider Queen Unlock Guide | Warframe</title>
+    <meta name="description" content="Complete guide to unlocking Oraxia in Warframe. Learn the quest requirements, farming locations, and materials needed to obtain the Spider Queen.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.5">
+    
+    <style>
+        /* Spider Queen Theme */
+        :root {
+            --spider-primary: #0a0a0a;
+            --spider-secondary: #1a1a1a;
+            --venom-green: #39ff14;
+            --toxic-purple: #8b00ff;
+            --web-silver: #c0c0c0;
+        }
+        
+        body {
+            background: var(--spider-primary);
+            color: var(--web-silver);
+            overflow-x: hidden;
+        }
+        
+        .spider-web-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .spider-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--venom-green);
+        }
+        
+        .spider-logo {
+            border: 3px solid var(--venom-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+        
+        .spider-nav-link {
+            color: var(--web-silver);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .spider-nav-link:hover {
+            color: var(--venom-green);
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple), var(--venom-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .step-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid var(--venom-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(57, 255, 20, 0.2);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--venom-green);
+            color: var(--spider-primary);
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 3rem;
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--venom-green);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased">
+    <!-- Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/blog/" class="spider-nav-link">📚 Blog</a>
+                    <a href="/builds.html" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/unlock-guide.html" class="spider-nav-link" style="color: var(--venom-green);">🔓 Unlock</a>
+                    <a href="/showcase.html" class="spider-nav-link">🎥 Showcase</a>
+                    <a href="/community.html" class="spider-nav-link">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container mx-auto px-4">
+                <h1 class="page-title">🔓 UNLOCK ORAXIA</h1>
+                <p class="text-xl" style="color: var(--web-silver);">Complete guide to obtaining the Spider Queen</p>
+            </div>
+        </section>
+
+        <!-- Unlock Steps -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <!-- Step 1 -->
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h2 class="step-title">Complete The Duviri Paradox</h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Before you can begin the Spider Queen quest, you must complete The Duviri Paradox main quest. This unlocks access to the Duviri landscape and its unique mechanics.
+                        </p>
+                        <ul class="list-disc list-inside space-y-2" style="color: var(--web-silver);">
+                            <li>Complete all main story missions in Duviri</li>
+                            <li>Unlock the Circuit game mode</li>
+                            <li>Reach Mastery Rank 8 minimum</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h2 class="step-title">Start "The Spider's Web" Quest</h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Visit the Codex in your Orbiter to start the exclusive Spider Queen quest. This multi-part quest will take you through Oraxia's dark origins.
+                        </p>
+                        <ul class="list-disc list-inside space-y-2" style="color: var(--web-silver);">
+                            <li>Check your Codex for "The Spider's Web" quest</li>
+                            <li>Complete the introductory mission</li>
+                            <li>Investigate the mysterious spider sightings</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h2 class="step-title">Gather Oraxia Components</h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Farm the required components from various sources across the Origin System. Each component has specific drop locations and requirements.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">Oraxia Neuroptics</h3>
+                                <p class="text-sm">Rotation C reward from Deimos Isolation Vault bounties</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">Oraxia Chassis</h3>
+                                <p class="text-sm">Defeat Spider Queen Phantoms in Duviri Circuit</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">Oraxia Systems</h3>
+                                <p class="text-sm">Complete Nightwave: Nora's Mix Volume III challenges</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">Oraxia Blueprint</h3>
+                                <p class="text-sm">Reward for completing "The Spider's Web" quest</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h2 class="step-title">Craft Oraxia in the Foundry</h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Once you have all components, head to your Foundry to begin crafting the Spider Queen. The build time is 72 hours.
+                        </p>
+                        <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                            <h3 class="font-bold text-green-400 mb-2">Required Materials:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>25,000 Credits</li>
+                                <li>3 Orokin Cells</li>
+                                <li>1,200 Plastids</li>
+                                <li>800 Rubedo</li>
+                                <li>5 Neural Sensors</li>
+                                <li>2 Argon Crystals</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <h2 class="step-title">Master the Spider Queen</h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Congratulations! You now have access to Oraxia. Take time to learn her abilities and experiment with different builds.
+                        </p>
+                        <ul class="list-disc list-inside space-y-2" style="color: var(--web-silver);">
+                            <li>Complete the tutorial missions</li>
+                            <li>Practice in the Simulacrum</li>
+                            <li>Try different mod configurations</li>
+                            <li>Join the community to share your builds</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl font-bold mb-8" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        🕷️ Pro Tips for Unlocking Oraxia
+                    </h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30">
+                            <h3 class="font-bold text-green-400 mb-3">⏰ Time Management</h3>
+                            <p class="text-sm">Start the 72-hour build time as soon as you have all components. Use this time to farm mods and forma.</p>
+                        </div>
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30">
+                            <h3 class="font-bold text-green-400 mb-3">👥 Squad Up</h3>
+                            <p class="text-sm">Farm components with friends for better drop rates and shared resource boosters.</p>
+                        </div>
+                        <div class="bg-black/30 p-6 rounded-lg border border-green-400/30">
+                            <h3 class="font-bold text-green-400 mb-3">🎯 Focus Farming</h3>
+                            <p class="text-sm">Prioritize the rarest components first. Neuroptics from Isolation Vaults can be the most challenging.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html> 

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia Community - Spider Queen Players Hub | Warframe</title>
+    <meta name="description" content="Join the Oraxia community! Connect with fellow Spider Queen players, share builds, participate in events, and showcase your best moments.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.5">
+    
+    <style>
+        /* Spider Queen Theme */
+        :root {
+            --spider-primary: #0a0a0a;
+            --spider-secondary: #1a1a1a;
+            --venom-green: #39ff14;
+            --toxic-purple: #8b00ff;
+            --web-silver: #c0c0c0;
+        }
+        
+        body {
+            background: var(--spider-primary);
+            color: var(--web-silver);
+            overflow-x: hidden;
+        }
+        
+        .spider-web-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 75% 25%, rgba(139, 0, 255, 0.08) 0%, transparent 40%);
+        }
+        
+        .spider-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--venom-green);
+        }
+        
+        .spider-logo {
+            border: 3px solid var(--venom-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+        
+        .spider-nav-link {
+            color: var(--web-silver);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .spider-nav-link:hover {
+            color: var(--venom-green);
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple), var(--venom-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .community-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid var(--venom-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(57, 255, 20, 0.2);
+        }
+        
+        .social-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--venom-green), var(--toxic-purple));
+            color: var(--spider-primary);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased">
+    <!-- Spider Web Background -->
+    <div class="spider-web-bg"></div>
+    
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full spider-nav z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Spider Queen" class="w-12 h-12 spider-logo">
+                    <span class="text-2xl font-bold" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                        Oraxia.online
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="/" class="spider-nav-link">🏠 Home</a>
+                    <a href="/abilities.html" class="spider-nav-link">🕷️ Abilities</a>
+                    <a href="/blog/" class="spider-nav-link">📚 Blog</a>
+                    <a href="/builds.html" class="spider-nav-link">🛡️ Builds</a>
+                    <a href="/unlock-guide.html" class="spider-nav-link">🔓 Unlock</a>
+                    <a href="/showcase.html" class="spider-nav-link">🎥 Showcase</a>
+                    <a href="/community.html" class="spider-nav-link" style="color: var(--venom-green);">👥 Community</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container mx-auto px-4">
+                <h1 class="page-title">👥 ORAXIA COMMUNITY</h1>
+                <p class="text-xl" style="color: var(--web-silver);">Join the Spider Queen's web of players</p>
+            </div>
+        </section>
+
+        <!-- Social Platforms -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-center" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    🕸️ Connect With Us
+                </h2>
+                
+                <div class="text-center mb-12">
+                    <a href="#" class="social-link">💬 Discord Server</a>
+                    <a href="#" class="social-link">📺 YouTube Channel</a>
+                    <a href="#" class="social-link">🐦 Twitter</a>
+                    <a href="#" class="social-link">📱 Reddit</a>
+                    <a href="#" class="social-link">📸 Instagram</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Features -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <!-- Discord Community -->
+                    <div class="community-card">
+                        <h2 class="text-2xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                            💬 Discord Community
+                        </h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Join our active Discord server with over 10,000 Spider Queen enthusiasts! Get real-time help, share builds, and participate in daily events.
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 mb-4" style="color: var(--web-silver);">
+                            <li>24/7 active community support</li>
+                            <li>Build sharing and optimization channels</li>
+                            <li>Weekly tournaments and events</li>
+                            <li>Direct developer communication</li>
+                            <li>Exclusive insider updates</li>
+                        </ul>
+                        <a href="#" class="social-link">Join Discord Now</a>
+                    </div>
+
+                    <!-- YouTube Channel -->
+                    <div class="community-card">
+                        <h2 class="text-2xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                            📺 YouTube Channel
+                        </h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Subscribe to our YouTube channel for the latest Oraxia content, tutorials, and community showcases. New videos every week!
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-black/30 p-4 rounded-lg">
+                                <h3 class="font-bold text-green-400 mb-2">📊 Channel Stats</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>• 500K+ Subscribers</li>
+                                    <li>• 10M+ Total Views</li>
+                                    <li>• 200+ Videos</li>
+                                    <li>• Weekly Uploads</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg">
+                                <h3 class="font-bold text-green-400 mb-2">🎬 Content Types</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Build Guides</li>
+                                    <li>• Gameplay Showcases</li>
+                                    <li>• Community Highlights</li>
+                                    <li>• Developer Interviews</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="#" class="social-link">Subscribe Now</a>
+                    </div>
+
+                    <!-- Events & Tournaments -->
+                    <div class="community-card">
+                        <h2 class="text-2xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                            🏆 Events & Tournaments
+                        </h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            Participate in regular community events and tournaments. Win exclusive prizes and show off your Spider Queen skills!
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-4 mb-4">
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">🎯 Weekly Challenges</h3>
+                                <p class="text-sm">Complete specific objectives with Oraxia for rewards</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">🏅 Monthly Tournaments</h3>
+                                <p class="text-sm">Compete in various game modes for prizes</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-lg border border-green-400/30">
+                                <h3 class="font-bold text-green-400 mb-2">🎨 Fashion Contests</h3>
+                                <p class="text-sm">Show off your best Oraxia customizations</p>
+                            </div>
+                        </div>
+                        <a href="#" class="social-link">View Events</a>
+                    </div>
+
+                    <!-- Community Guidelines -->
+                    <div class="community-card">
+                        <h2 class="text-2xl font-bold mb-4" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                            📋 Community Guidelines
+                        </h2>
+                        <p class="text-lg mb-4" style="color: var(--web-silver);">
+                            To maintain a positive environment for all Spider Queen players, please follow these guidelines:
+                        </p>
+                        <ul class="list-disc list-inside space-y-2" style="color: var(--web-silver);">
+                            <li>Be respectful and helpful to fellow community members</li>
+                            <li>No spam, harassment, or toxic behavior</li>
+                            <li>Keep discussions relevant to Oraxia and Warframe</li>
+                            <li>Share builds and strategies constructively</li>
+                            <li>Credit original creators when sharing content</li>
+                            <li>Follow platform-specific rules (Discord, Reddit, etc.)</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Stats -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-center" style="color: var(--venom-green); font-family: 'Orbitron', monospace;">
+                    📊 Community Stats
+                </h2>
+                
+                <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">25K+</div>
+                        <div class="text-sm text-gray-400">Active Members</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">1.2M+</div>
+                        <div class="text-sm text-gray-400">Messages Sent</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">5K+</div>
+                        <div class="text-sm text-gray-400">Builds Shared</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-green-400 mb-2">150+</div>
+                        <div class="text-sm text-gray-400">Events Hosted</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html> 
