@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraxia 新布局原型 - 现代化设计</title>
+    
+    <!-- Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/assets/styles/main.css?v=2024.2">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 新布局专用样式 */
+        .new-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .new-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/images/oraxia-hero.jpg') center/cover;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        
+        .new-hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-primary);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-link:hover {
+            color: var(--accent-secondary);
+            transform: translateX(5px);
+        }
+        
+        .feature-link::after {
+            content: '→';
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-link:hover::after {
+            transform: translateX(3px);
+        }
+        
+        .compact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .compact-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-accent);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-primary);
+        }
+        
+        .compact-stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+        
+        .compact-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+        
+        .content-section {
+            padding: 4rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-primary);
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: var(--accent-secondary);
+        }
+        
+        .breadcrumb-separator {
+            color: var(--text-muted);
+            margin: 0 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .new-hero {
+                min-height: 50vh;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .compact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-primary antialiased">
+    <!-- Header Navigation -->
+    <header class="fixed top-0 w-full nav-header z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <img src="/images/oraxia-logo.jpg" alt="Oraxia - Warframe Spider Queen" class="w-10 h-10 logo" width="40" height="40">
+                    <span class="text-xl font-bold text-emerald-400">Oraxia.online</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/abilities" class="nav-link">技能</a>
+                    <a href="/builds" class="nav-link">配装</a>
+                    <a href="/blog" class="nav-link">博客</a>
+                    <a href="/unlock-guide" class="nav-link">解锁指南</a>
+                    <a href="/showcase" class="nav-link">展示</a>
+                    <a href="/community" class="nav-link">社区</a>
+                </div>
+                
+                <button id="mobile-menu-toggle" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb pt-20">
+        <div class="container mx-auto px-4">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="/">首页</a></li>
+                <li class="breadcrumb-separator">/</li>
+                <li class="breadcrumb-item">新布局原型</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section - 简化版 -->
+        <section class="new-hero">
+            <div class="new-hero-content">
+                <div class="container mx-auto px-4">
+                    <div class="grid lg:grid-cols-2 gap-8 items-center">
+                        <!-- 左侧内容 -->
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <img src="/images/oraxia-logo.jpg" alt="Oraxia" class="w-16 h-16 rounded-xl mr-4 border-2 border-emerald-500">
+                                <div>
+                                    <h1 class="text-4xl font-bold text-white">Oraxia</h1>
+                                    <p class="text-emerald-400 text-lg">蜘蛛女王</p>
+                                </div>
+                            </div>
+                            
+                            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+                                现代化的 <span class="text-emerald-400">Warframe</span> 资源中心
+                            </h2>
+                            
+                            <p class="text-slate-300 text-lg mb-6 leading-relaxed">
+                                全新设计的 Oraxia.online 为您提供更简洁、更高效的蜘蛛女王资源体验。
+                                从技能指南到配装建议，一切都为现代用户优化。
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="#features" class="btn-primary">
+                                    🚀 探索功能
+                                </a>
+                                <a href="/index.html" class="btn-secondary">
+                                    🏠 返回主页
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- 右侧统计 -->
+                        <div>
+                            <div class="compact-stats">
+                                <div class="compact-stat">
+                                    <div class="compact-stat-number">4</div>
+                                    <div class="compact-stat-label">核心技能</div>
+                                </div>
+                                <div class="compact-stat">
+                                    <div class="compact-stat-number">15+</div>
+                                    <div class="compact-stat-label">配装方案</div>
+                                </div>
+                                <div class="compact-stat">
+                                    <div class="compact-stat-number">50+</div>
+                                    <div class="compact-stat-label">社区内容</div>
+                                </div>
+                                <div class="compact-stat">
+                                    <div class="compact-stat-number">1000+</div>
+                                    <div class="compact-stat-label">活跃用户</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="content-section" style="background: var(--bg-primary);">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="section-title">✨ 全新功能体验</h2>
+                    <p class="section-subtitle">
+                        重新设计的功能布局，为您提供更直观、更高效的使用体验
+                    </p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🕷️</span>
+                        <h3 class="feature-title">技能系统</h3>
+                        <p class="feature-description">
+                            深入了解Oraxia的四个核心技能，包括详细的机制说明、伤害计算和实战应用技巧。
+                        </p>
+                        <a href="/abilities" class="feature-link">查看技能详情</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🛡️</span>
+                        <h3 class="feature-title">配装指南</h3>
+                        <p class="feature-description">
+                            从新手友好的基础配装到高端Steel Path配置，涵盖各种游戏场景的最优解决方案。
+                        </p>
+                        <a href="/builds" class="feature-link">浏览配装方案</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3 class="feature-title">深度攻略</h3>
+                        <p class="feature-description">
+                            专业的游戏攻略和策略分析，帮助您在各种任务中发挥Oraxia的最大潜力。
+                        </p>
+                        <a href="/blog" class="feature-link">阅读攻略</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🔓</span>
+                        <h3 class="feature-title">解锁指南</h3>
+                        <p class="feature-description">
+                            完整的Oraxia解锁流程，包括任务要求、材料获取和常见问题解答。
+                        </p>
+                        <a href="/unlock-guide" class="feature-link">开始解锁</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎥</span>
+                        <h3 class="feature-title">视频展示</h3>
+                        <p class="feature-description">
+                            观看高质量的游戏视频，包括技能演示、配装测试和实战录像。
+                        </p>
+                        <a href="/showcase" class="feature-link">观看视频</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">👥</span>
+                        <h3 class="feature-title">社区交流</h3>
+                        <p class="feature-description">
+                            加入活跃的Oraxia玩家社区，分享经验、讨论策略、展示成果。
+                        </p>
+                        <a href="/community" class="feature-link">加入社区</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Improvements Section -->
+        <section class="content-section" style="background: var(--bg-secondary);">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="section-title">🎨 设计改进</h2>
+                    <p class="section-subtitle">
+                        新布局带来的核心改进和用户体验优化
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4 text-emerald-400">📐 布局优化</h3>
+                        <ul class="space-y-2 text-slate-300">
+                            <li>• 简化Hero区域，减少视觉干扰</li>
+                            <li>• 采用卡片式布局，提高内容可读性</li>
+                            <li>• 优化信息层次，突出重要内容</li>
+                            <li>• 改进响应式设计，适配所有设备</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4 text-violet-400">🎯 用户体验</h3>
+                        <ul class="space-y-2 text-slate-300">
+                            <li>• 添加面包屑导航，提升导航体验</li>
+                            <li>• 统一设计语言，保持视觉一致性</li>
+                            <li>• 优化加载速度，提升性能表现</li>
+                            <li>• 增强交互反馈，提升操作体验</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="content-section" style="background: var(--bg-primary);">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="section-title">🚀 体验新设计</h2>
+                <p class="section-subtitle mb-8">
+                    新的布局设计已经准备就绪，现在就来体验更好的 Oraxia.online
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/index.html" class="btn-primary text-lg px-8 py-3">
+                        应用新布局
+                    </a>
+                    <a href="/layout-demo.html" class="btn-secondary text-lg px-8 py-3">
+                        查看对比
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-grid">
+                <div class="footer-card">
+                    <div class="footer-icon">🏠</div>
+                    <h4 class="text-lg font-semibold mb-2 text-white">首页</h4>
+                    <a href="/" class="footer-link">返回主页</a>
+                </div>
+                
+                <div class="footer-card">
+                    <div class="footer-icon">🎨</div>
+                    <h4 class="text-lg font-semibold mb-2 text-white">设计</h4>
+                    <a href="/layout-demo.html" class="footer-link">布局演示</a>
+                </div>
+                
+                <div class="footer-card">
+                    <div class="footer-icon">🔧</div>
+                    <h4 class="text-lg font-semibold mb-2 text-white">工具</h4>
+                    <a href="/color-test.html" class="footer-link">颜色测试</a>
+                </div>
+                
+                <div class="footer-card">
+                    <div class="footer-icon">📱</div>
+                    <h4 class="text-lg font-semibold mb-2 text-white">移动端</h4>
+                    <a href="#" class="footer-link">优化版本</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 pt-8 border-t border-slate-700">
+                <p class="text-slate-400">© 2024 Oraxia.online - 现代化布局设计</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 移动端菜单
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function() {
+                // 这里可以添加移动端菜单逻辑
+                console.log('移动端菜单点击');
+            });
+        }
+    </script>
+</body>
+</html> 
